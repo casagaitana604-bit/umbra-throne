@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMBRA THRONE | Sistema de Combate Medieval, Linajes y Reinos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #09080c;
+      --bg-card: #121018;
+      --bg-card-hover: #181520;
+      --border: #2a2236;
+      --crimson: #b91c1c;
+      --crimson-glow: #ef4444;
+      --gold: #d4af37;
+      --gold-soft: #f3e5ab;
+      --mana: #2563eb;
+      --mana-glow: #60a5fa;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top center, rgba(185, 28, 28, 0.16), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(212, 175, 55, 0.08), transparent 40%),
+        var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-title {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.04em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 8, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .brand span.crown {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--crimson), #581c87);
+      color: #fff;
+      font-size: 1rem;
+      box-shadow: 0 0 15px rgba(185, 28, 28, 0.5);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .btn-store {
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-store:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(185, 28, 28, 0.45);
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem 3rem;
+      text-align: center;
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(185, 28, 28, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(to bottom, #ffffff, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .stat-pill .val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .stat-pill .lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .section-head {
+      margin-bottom: 1.75rem;
+      border-left: 3px solid var(--crimson);
+      padding-left: 0.9rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.65rem;
+      color: var(--gold-soft);
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* SEARCH PLAYER PANEL */
+    .search-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .search-form {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .search-form input {
+      flex: 1;
+      min-width: 240px;
+      background: #09080c;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-form input:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), #991b1b);
+      color: #fff;
+      border: none;
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .player-result {
+      margin-top: 1.5rem;
+      display: none;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .bar-wrap {
+      margin-top: 0.65rem;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #1f1b29;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill-hp {
+      height: 100%;
+      background: linear-gradient(90deg, #991b1b, #ef4444);
+      width: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill-mana {
+      height: 100%;
+      background: linear-gradient(90deg, #1d4ed8, #60a5fa);
+      width: 100%;
+      transition: width 0.3s ease;
+    }
+
+    /* GRID LINAJES Y CARTAS */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      margin-bottom: 0.5rem;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mini-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .mini-card-item {
+      background: #0c0a10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    .mini-card-item strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="crown">⚔</span>
+        <span>UMBRA THRONE</span>
+      </a>
+      <nav>
+        <a href="#buscador">Consultar Jugador</a>
+        <a href="#ranking">Ranking & Reinos</a>
+        <a href="#linajes">Linajes</a>
+        <a href="#cartas">Cartas Mágicas</a>
+      </nav>
+      <a href="https://casagaitana604-bit.github.io/pixel-store/" target="_blank" class="btn-store">
+        PIXEL STORE ↗
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="badge-live">
+        <span class="dot"></span>
+        <span id="statusTexto">Conectando con la base de datos de Second Life...</span>
+      </div>
+      <h1>UMBRA THRONE</h1>
+      <p>
+        Sistema de Combate Medieval, Conquista de Sims, Linajes Sobrenaturales y Monarquía en Second Life.
+        Sincronizado en tiempo real con tu HUD, tus cartas mágicas y tu estado de batalla.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <div class="val" id="statJugadores">-</div>
+          <div class="lbl">Guerreros Activos</div>
+        </div>
+        <div class="stat-pill">
+          <div class="val" id="statReinos">-</div>
+          <div class="lbl">Reinos Activos</div>
+        </div>
+        <div class="stat-pill">
+          <div class="val" id="statSims">-</div>
+          <div class="lbl">Sims Conquistados</div>
+        </div>
+        <div class="stat-pill">
+          <div class="val" id="statVersion">v1.0</div>
+          <div class="lbl">Versión Oficial HUD</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUSCADOR EN VIVO -->
+    <section id="buscador">
+      <div class="section-head">
+        <h2>Consultar Guerrero y Estado del HUD</h2>
+        <p>Busca por nombre de avatar o UUID para ver linaje, XP, reino, cartas mágicas y vida/maná guardados.</p>
+      </div>
+      <div class="search-box">
+        <form class="search-form" id="formBuscar">
+          <input type="text" id="inputBusqueda" placeholder="Escribe tu nombre de avatar o UUID de Second Life..." required />
+          <button type="submit" class="btn-primary">Consultar en Sheets</button>
+        </form>
+        <div id="mensajeBusqueda" style="margin-top:0.85rem; font-size:0.9rem; color:var(--text-muted);"></div>
+
+        <div class="player-result" id="resultadoJugador">
+          <div class="player-grid">
+            <div class="card">
+              <span class="tag" id="resRaza">Sin Linaje</span>
+              <h3 id="resNombre" style="font-size:1.3rem; color:#fff;">-</h3>
+              <p style="font-size:0.8rem; color:var(--text-muted); word-break:break-all;" id="resUuid">-</p>
+              <p style="margin-top:0.75rem; font-size:0.9rem;">
+                🏰 <strong>Reino:</strong> <span id="resReino">Sin Reino</span> (<span id="resRango">Ninguno</span>)<br>
+                ✨ <strong>XP Total:</strong> <span id="resXp" style="color:var(--gold); font-weight:700;">0</span> XP<br>
+                ⚔️ <strong>Kills / Muertes:</strong> <span id="resKd">0 / 0</span><br>
+                🧪 <strong>Pociones de Maná:</strong> <span id="resPociones">0</span>
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="tag">Memoria Estado_HUD</span>
+              <h3>Estado Guardado del HUD</h3>
+              <div class="bar-wrap">
+                <div class="bar-label">
+                  <span>❤️ Salud (HP)</span>
+                  <span id="resHpTxt">100 / 100</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill-hp" id="resHpBar"></div></div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar-label">
+                  <span>💧 Maná</span>
+                  <span id="resManaTxt">100 / 100</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill-mana" id="resManaBar"></div></div>
+              </div>
+              <p style="margin-top:0.85rem; font-size:0.82rem; color:var(--text-muted);" id="resEstadoMuerte">
+                Estado: Activo en combate
+              </p>
+            </div>
+
+            <div class="card">
+              <span class="tag">Mazo de Combate</span>
+              <h3>Inventario de Cartas</h3>
+              <div class="mini-cards">
+                <div class="mini-card-item"><strong id="cLamentos">0</strong>Lamentos</div>
+                <div class="mini-card-item"><strong id="cRegen">0</strong>Regen Maná</div>
+                <div class="mini-card-item"><strong id="cRobo">0</strong>Robo Vida</div>
+                <div class="mini-card-item"><strong id="cGrupo">0</strong>Cura Grupo</div>
+                <div class="mini-card-item"><strong id="cDano">0</strong>Daño X2</div>
+                <div class="mini-card-item"><strong id="cDivino">0</strong>Golpe Divino</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANKING Y REINOS -->
+    <section id="ranking">
+      <div class="section-head">
+        <h2>Salón de la Fama y Reinos Activos</h2>
+        <p>Clasificación actualizada directamente desde las hojas <code>Cuentas</code>, <code>Reinos</code> y <code>Dominio_Sims</code>.</p>
+      </div>
+
+      <div class="grid-3" style="grid-template-columns: 1.4fr 1fr;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Guerrero</th>
+                <th>Linaje</th>
+                <th>Reino</th>
+                <th>Kills</th>
+                <th>XP</th>
+              </tr>
+            </thead>
+            <tbody id="tablaRanking">
+              <tr><td colspan="6" style="color:var(--text-muted);">Cargando clasificación...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reino Activo</th>
+                  <th>Monarca (Rey)</th>
+                </tr>
+              </thead>
+              <tbody id="tablaReinos">
+                <tr><td colspan="2" style="color:var(--text-muted);">Cargando reinos...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sim Dominado</th>
+                  <th>Reino Dueño</th>
+                </tr>
+              </thead>
+              <tbody id="tablaSims">
+                <tr><td colspan="2" style="color:var(--text-muted);">Cargando territorios...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINAJES -->
+    <section id="linajes">
+      <div class="section-head">
+        <h2>Los 4 Linajes de Umbra Throne</h2>
+        <p>Elige tu estirpe en el altar del sistema (+30 XP por kill PvP · +10 XP por conquista · 500 XP para fundar Reino).</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag">Linaje Nocturno</span>
+          <h3>🦇 Vampiro</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            Depredador inmortal capaz de drenar la sangre de víctimas externas y sostenerse en duelos prolongados.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Linaje Salvaje</span>
+          <h3>🐺 Lycan</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            Fuerza bruta y resistencia feroz en combate cuerpo a cuerpo con espada y embestidas implacables.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Linaje Infernal</span>
+          <h3>🔥 Demonio</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            Dominio ofensivo de alto impacto y presión constante sobre las defensas y bloqueos enemigos.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Linaje Arcano</span>
+          <h3>🔮 Bruja</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            Maestría en canalización de maná, hechizos de apoyo grupal y control táctico mediante cartas mágicas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTAS MAGICAS -->
+    <section id="cartas">
+      <div class="section-head">
+        <h2>Las 6 Cartas Mágicas del HUD</h2>
+        <p>Adquiérelas con XP ganada en combate o mediante L$ directamente desde el sistema.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">Máx. 1 en inventario</span>
+          <h3>💀 Lamentos</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            Maldición oscura que debilita y castiga al oponente en momentos críticos del enfrentamiento.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Máx. 5 en inventario</span>
+          <h3>💧 Regen Maná</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            Restaura tu reserva de energía arcana al instante para encadenar habilidades sin quedarte sin maná.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Máx. 1 en inventario</span>
+          <h3>🩸 Robo de Vida</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            Absorbe vitalidad del rival al impactar y recupera tu propio HP en pleno combate.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Máx. 1 en inventario</span>
+          <h3>✨ Cura de Grupo</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            Restaura salud a tus aliados cercanos de party o reino durante asedios y batallas grupales.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Máx. 1 en inventario</span>
+          <h3>⚔️ Daño X2</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            Duplica el poder ofensivo de tus ataques para romper líneas enemigas rápidamente.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Máx. 1 en inventario</span>
+          <h3>⚡ Golpe Divino</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            Impacto devastador de precisión suprema diseñado para rematar objetivos prioritarios.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#buscador">Consultar Jugador</a>
+      <a href="#ranking">Ranking</a>
+      <a href="https://casagaitana604-bit.github.io/pixel-store/" target="_blank">PIXEL STORE</a>
+    </div>
+    <p>UMBRA THRONE &copy; 2026 — Sistema RPG & Combate Medieval en Second Life</p>
+  </footer>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL0k_oGziY-oxE5B5d-UYyQfgcMi0jUSXjMOOExogXL8VJh_aI91g0oHOocYGuOa__pQ/exec";
+
+    function llamarAppsScriptJSONP(params) {
+      return new Promise((resolve, reject) => {
+        const cbName = "cb_umbra_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const query = new URLSearchParams({ ...params, callback: cbName }).toString();
+        const script = document.createElement("script");
+        const timeout = setTimeout(() => {
+          limpiar();
+          reject(new Error("Tiempo de espera agotado al conectar con Google Sheets."));
+        }, 12000);
+
+        function limpiar() {
+          clearTimeout(timeout);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function (data) {
+          limpiar();
+          resolve(data);
+        };
+
+        script.onerror = function () {
+          limpiar();
+          reject(new Error("No se pudo conectar con Google Apps Script."));
+        };
+
+        script.src = APPS_SCRIPT_URL + "?" + query;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function cargarDashboard() {
+      try {
+        const res = await llamarAppsScriptJSONP({ accion: "WEB_DASHBOARD" });
+        if (res.status !== "OK") throw new Error(res.message || "Error en respuesta");
+
+        document.getElementById("statusTexto").textContent = "Servidor en línea · Sincronizado con Google Sheets";
+        document.getElementById("statJugadores").textContent = res.total_jugadores ?? 0;
+        document.getElementById("statReinos").textContent = (res.reinos || []).length;
+        document.getElementById("statSims").textContent = (res.sims_dominados || []).length;
+        document.getElementById("statVersion").textContent = "v" + (res.version_hud || "1.0");
+
+        const tbodyRank = document.getElementById("tablaRanking");
+        if (!res.top_jugadores || res.top_jugadores.length === 0) {
+          tbodyRank.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);">Aún no hay guerreros registrados.</td></tr>';
+        } else {
+          tbodyRank.innerHTML = res.top_jugadores.map((j, idx) => `
+            <tr>
+              <td style="color:var(--gold); font-weight:700;">#${idx + 1}</td>
+              <td><strong>${escapeHtml(j.nombre)}</strong></td>
+              <td>${escapeHtml(j.raza)}</td>
+              <td>${escapeHtml(j.reino)}</td>
+              <td>${j.kills}</td>
+              <td style="color:var(--gold); font-weight:600;">${j.xp}</td>
+            </tr>
+          `).join("");
+        }
+
+        const tbodyReinos = document.getElementById("tablaReinos");
+        if (!res.reinos || res.reinos.length === 0) {
+          tbodyReinos.innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">Ningún reino fundado aún.</td></tr>';
+        } else {
+          tbodyReinos.innerHTML = res.reinos.map(r => `
+            <tr>
+              <td><strong>${escapeHtml(r.nombre)}</strong></td>
+              <td>👑 ${escapeHtml(r.rey)}</td>
+            </tr>
+          `).join("");
+        }
+
+        const tbodySims = document.getElementById("tablaSims");
+        if (!res.sims_dominados || res.sims_dominados.length === 0) {
+          tbodySims.innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">Territorios neutrales.</td></tr>';
+        } else {
+          tbodySims.innerHTML = res.sims_dominados.map(s => `
+            <tr>
+              <td>${escapeHtml(s.sim)}</td>
+              <td style="color:var(--gold);">${escapeHtml(s.reino)}</td>
+            </tr>
+          `).join("");
+        }
+      } catch (err) {
+        document.getElementById("statusTexto").textContent = "Portal activo (actualiza Código.gs con WEB_DASHBOARD para ver métricas en vivo)";
+        document.getElementById("tablaRanking").innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);">Conecta la acción WEB_DASHBOARD en Apps Script para mostrar el ranking en vivo.</td></tr>';
+        document.getElementById("tablaReinos").innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">Sin datos aún.</td></tr>';
+        document.getElementById("tablaSims").innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">Sin datos aún.</td></tr>';
+      }
+    }
+
+    document.getElementById("formBuscar").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const q = document.getElementById("inputBusqueda").value.trim();
+      const msg = document.getElementById("mensajeBusqueda");
+      const box = document.getElementById("resultadoJugador");
+      if (!q) return;
+
+      msg.textContent = "Consultando registros en Google Sheets...";
+      box.style.display = "none";
+
+      try {
+        const res = await llamarAppsScriptJSONP({ accion: "BUSCAR_JUGADOR_WEB", q: q });
+        if (res.encontrado !== "SI" || !res.jugador) {
+          msg.textContent = "No se encontró ningún guerrero con ese nombre o UUID.";
+          return;
+        }
+
+        const j = res.jugador;
+        msg.textContent = "";
+        document.getElementById("resRaza").textContent = j.raza;
+        document.getElementById("resNombre").textContent = j.nombre;
+        document.getElementById("resUuid").textContent = "UUID: " + j.uuid;
+        document.getElementById("resReino").textContent = j.reino;
+        document.getElementById("resRango").textContent = j.rango;
+        document.getElementById("resXp").textContent = j.xp;
+        document.getElementById("resKd").textContent = `${j.kills} / ${j.muertes}`;
+        document.getElementById("resPociones").textContent = j.pociones;
+
+        const hp = Math.max(0, Math.min(100, Number(j.hp ?? 100)));
+        const mana = Math.max(0, Math.min(100, Number(j.mana ?? 100)));
+        document.getElementById("resHpTxt").textContent = `${hp} / 100`;
+        document.getElementById("resManaTxt").textContent = `${mana} / 100`;
+        document.getElementById("resHpBar").style.width = hp + "%";
+        document.getElementById("resManaBar").style.width = mana + "%";
+        document.getElementById("resEstadoMuerte").textContent =
+          j.muerto === "1" ? "Estado: Derrotado en combate" : "Estado: Activo en combate";
+
+        document.getElementById("cLamentos").textContent = j.cartas?.lamentos ?? 0;
+        document.getElementById("cRegen").textContent = j.cartas?.regen_mana ?? 0;
+        document.getElementById("cRobo").textContent = j.cartas?.robo_vida ?? 0;
+        document.getElementById("cGrupo").textContent = j.cartas?.cura_grupo ?? 0;
+        document.getElementById("cDano").textContent = j.cartas?.dano_x2 ?? 0;
+        document.getElementById("cDivino").textContent = j.cartas?.golpe_divino ?? 0;
+
+        box.style.display = "block";
+      } catch (err) {
+        msg.textContent = "Error al consultar: verifica que WEB_DASHBOARD y BUSCAR_JUGADOR_WEB estén desplegados en Apps Script.";
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    cargarDashboard();
+  </script>
+</body>
+</html>
