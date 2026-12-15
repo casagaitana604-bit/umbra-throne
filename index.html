@@ -96,7 +96,7 @@
 
     nav {
       display: flex;
-      gap: 1.2rem;
+      gap: 1.15rem;
       flex-wrap: wrap;
       font-size: 0.9rem;
       color: var(--text-muted);
@@ -106,13 +106,19 @@
       color: var(--gold);
     }
 
+    .nav-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
     .btn-store {
       background: linear-gradient(135deg, #991b1b, #7f1d1d);
       border: 1px solid rgba(212, 175, 55, 0.45);
       color: #fff;
-      padding: 0.5rem 1rem;
+      padding: 0.5rem 0.95rem;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -120,6 +126,22 @@
     .btn-store:hover {
       transform: translateY(-1px);
       box-shadow: 0 4px 18px rgba(185, 28, 28, 0.45);
+    }
+
+    .btn-slurl {
+      background: linear-gradient(135deg, #1e1b2e, #2e1065);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-soft);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-slurl:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(124, 58, 237, 0.4);
     }
 
     /* HERO */
@@ -163,9 +185,48 @@
 
     .hero p {
       max-width: 720px;
-      margin: 0 auto 2rem;
+      margin: 0 auto 1.6rem;
       color: var(--text-muted);
       font-size: 1.05rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn-hero-main {
+      background: linear-gradient(135deg, var(--crimson), #7f1d1d);
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 25px rgba(185, 28, 28, 0.4);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-hero-main:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-hero-sec {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-hero-sec:hover {
+      border-color: var(--gold);
     }
 
     .hero-stats {
@@ -218,6 +279,115 @@
     .section-head p {
       color: var(--text-muted);
       font-size: 0.92rem;
+    }
+
+    /* TRAILER Y SLURL */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #050407;
+      border: 1px solid var(--border);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .portal-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(165deg, #16111f, #0d0b12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .slurl-code {
+      background: #08070b;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: var(--gold-soft);
+      word-break: break-all;
+      margin: 0.85rem 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.25rem;
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .gallery-thumb {
+      height: 165px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .gallery-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 8, 12, 0.92), rgba(9, 8, 12, 0.25));
+    }
+
+    .gallery-thumb span {
+      position: relative;
+      z-index: 1;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--gold-soft);
+      font-size: 1.05rem;
+    }
+
+    .gallery-body {
+      padding: 1rem 1.15rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
     }
 
     /* SEARCH PLAYER PANEL */
@@ -429,14 +599,20 @@
         <span>UMBRA THRONE</span>
       </a>
       <nav>
+        <a href="#galeria">Tráiler & Región</a>
         <a href="#buscador">Consultar Jugador</a>
         <a href="#ranking">Ranking & Reinos</a>
         <a href="#linajes">Linajes</a>
         <a href="#cartas">Cartas Mágicas</a>
       </nav>
-      <a href="https://casagaitana604-bit.github.io/pixel-store/" target="_blank" class="btn-store">
-        PIXEL STORE ↗
-      </a>
+      <div class="nav-actions">
+        <a id="navSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-slurl">
+          Entrar al Sim ↗
+        </a>
+        <a href="https://casagaitana604-bit.github.io/pixel-store/" target="_blank" class="btn-store">
+          DARK REALMS ↗
+        </a>
+      </div>
     </div>
   </header>
 
@@ -452,6 +628,14 @@
         Sistema de Combate Medieval, Conquista de Sims, Linajes Sobrenaturales y Monarquía en Second Life.
         Sincronizado en tiempo real con tu HUD, tus cartas mágicas y tu estado de batalla.
       </p>
+      <div class="hero-cta-row">
+        <a id="heroSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-hero-main">
+          ⚡ Teletransportarse a la Región (SLURL)
+        </a>
+        <a href="#buscador" class="btn-hero-sec">
+          🔍 Buscar mi Guerrero
+        </a>
+      </div>
       <div class="hero-stats">
         <div class="stat-pill">
           <div class="val" id="statJugadores">-</div>
@@ -471,6 +655,88 @@
         </div>
       </div>
     </div>
+
+    <!-- GALERIA / TRAILER / SLURL -->
+    <section id="galeria">
+      <div class="section-head">
+        <h2>Tráiler Oficial, Galería y Portal a Second Life</h2>
+        <p>Mira el sistema en acción y salta directamente al santuario principal para reclamar tu HUD y elegir linaje.</p>
+      </div>
+
+      <div class="media-grid">
+        <div class="card">
+          <span class="tag">Showcase Oficial</span>
+          <h3 style="margin-bottom:0.75rem;">Tráiler de Combate y Conquista</h3>
+          <div class="video-frame">
+            <iframe
+              id="trailerIframe"
+              src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0"
+              title="Tráiler Umbra Throne Second Life"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.65rem;">
+            * Puedes cambiar el ID de YouTube en la variable <code>YOUTUBE_TRAILER_ID</code> al final del archivo.
+          </p>
+        </div>
+
+        <div class="portal-box">
+          <div>
+            <span class="tag">Acceso Directo In-World</span>
+            <h3 style="font-size:1.35rem; color:#fff;">Santuario Principal · Región Peaches</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:0.55rem;">
+              En el altar central podrás:
+            </p>
+            <ul style="margin:0.6rem 0 0 1.15rem; font-size:0.88rem; color:var(--text-main);">
+              <li>Obtener o actualizar tu <strong>HUD de Combate</strong> a la última versión.</li>
+              <li>Elegir tu linaje: <strong>Vampiro, Lycan, Demonio o Bruja</strong>.</li>
+              <li>Fundar tu propio <strong>Reino</strong> (500 XP) o jurar lealtad a un Monarca.</li>
+              <li>Adquirir <strong>Cartas Mágicas</strong> y pociones de maná.</li>
+            </ul>
+            <div class="slurl-code" id="slurlTexto">
+              secondlife://Peaches/128/128/25
+            </div>
+          </div>
+
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.5rem;">
+            <a id="cardSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-primary" style="flex:1; text-align:center;">
+              Abrir SLURL en Visor ↗
+            </a>
+            <button type="button" id="btnCopiarSlurl" class="btn-hero-sec" style="padding:0.75rem 1rem; font-size:0.85rem;">
+              Copiar SLURL
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <div class="gallery-thumb" style="background-image: linear-gradient(135deg, #450a0a, #1e1b4b);">
+            <span>⚔️ Duelos con Espada y Escudo</span>
+          </div>
+          <div class="gallery-body">
+            Combate cuerpo a cuerpo con detección de impacto, bloqueo activo con escudo y golpes ineludibles.
+          </div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-thumb" style="background-image: linear-gradient(135deg, #3b0764, #7f1d1d);">
+            <span>🔮 Mazo de 6 Cartas Mágicas</span>
+          </div>
+          <div class="gallery-body">
+            Activa habilidades tácticas desde tu HUD: Lamentos, Regen Maná, Robo de Vida, Cura Grupo, Daño X2 y Golpe Divino.
+          </div>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-thumb" style="background-image: linear-gradient(135deg, #422006, #1f2937);">
+            <span>👑 Conquista de Sims y Monarquía</span>
+          </div>
+          <div class="gallery-body">
+            Reclama regiones enteras para tu corona, nombra Mano Derecha, Mano Izquierda y hasta 4 Capitanes.
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- BUSCADOR EN VIVO -->
     <section id="buscador">
@@ -689,15 +955,39 @@
 
   <footer>
     <div class="footer-links">
+      <a href="#galeria">Tráiler & SLURL</a>
       <a href="#buscador">Consultar Jugador</a>
       <a href="#ranking">Ranking</a>
-      <a href="https://casagaitana604-bit.github.io/pixel-store/" target="_blank">PIXEL STORE</a>
+      <a href="https://casagaitana604-bit.github.io/pixel-store/" target="_blank">DARK REALMS</a>
     </div>
-    <p>UMBRA THRONE &copy; 2026 — Sistema RPG & Combate Medieval en Second Life</p>
+    <p>UMBRA THRONE &copy; 2026 — DARK REALMS RPG & Combate Medieval en Second Life</p>
   </footer>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL0k_oGziY-oxE5B5d-UYyQfgcMi0jUSXjMOOExogXL8VJh_aI91g0oHOocYGuOa__pQ/exec";
+    // =========================================================
+    // CONFIGURACIÓN RÁPIDA (EDITA AQUÍ TU TRÁILER Y COORDENADAS)
+    // =========================================================
+    const APPS_SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbxL0k_oGziY-oxE5B5d-UYyQfgcMi0jUSXjMOOExogXL8VJh_aI91g0oHOocYGuOa__pQ/exec";
+    const REGION_NOMBRE      = "Peaches";
+    const REGION_COORDS      = "128/128/25"; // X/Y/Z exactos de tu altar o punto de llegada
+    const YOUTUBE_TRAILER_ID = "dQw4w9WgXcQ"; // Pon aquí el ID de tu video de YouTube (lo que va después de v=)
+
+    // Aplicar configuración de SLURL y YouTube automáticamente
+    const webSlurl = `https://maps.secondlife.com/secondlife/${encodeURIComponent(REGION_NOMBRE)}/${REGION_COORDS}`;
+    const rawSlurl = `secondlife://${REGION_NOMBRE}/${REGION_COORDS}`;
+
+    document.getElementById("navSlurlBtn").href = webSlurl;
+    document.getElementById("heroSlurlBtn").href = webSlurl;
+    document.getElementById("cardSlurlBtn").href = webSlurl;
+    document.getElementById("slurlTexto").textContent = rawSlurl;
+    document.getElementById("trailerIframe").src = `https://www.youtube.com/embed/${YOUTUBE_TRAILER_ID}?rel=0`;
+
+    document.getElementById("btnCopiarSlurl").addEventListener("click", function () {
+      navigator.clipboard.writeText(rawSlurl).then(() => {
+        this.textContent = "¡Copiado!";
+        setTimeout(() => { this.textContent = "Copiar SLURL"; }, 2000);
+      });
+    });
 
     function llamarAppsScriptJSONP(params) {
       return new Promise((resolve, reject) => {
