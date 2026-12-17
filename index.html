@@ -281,6 +281,42 @@
       font-size: 0.92rem;
     }
 
+    /* COMO EMPEZAR (3 PASOS) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .step-card {
+      background: linear-gradient(160deg, #161221, #0f0d15);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .step-card:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson), #7f1d1d);
+      border: 1px solid var(--gold);
+      color: #fff;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
     /* TRAILER Y SLURL */
     .media-grid {
       display: grid;
@@ -462,7 +498,7 @@
       transform: translateY(-2px);
     }
 
-  /* IMAGENES DE LAS 6 CARTAS MAGICAS */
+    /* IMAGENES DE LAS 6 CARTAS MAGICAS */
     .magic-card {
       display: flex;
       flex-direction: column;
@@ -470,14 +506,15 @@
       overflow: visible;
       position: relative;
       z-index: 1;
+      cursor: pointer;
       transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
 
     .magic-card:hover {
-      transform: scale(1.08) translateY(-6px);
+      transform: scale(1.07) translateY(-6px);
       z-index: 10;
       border-color: var(--gold);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), 0 0 22px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78), 0 0 22px rgba(212, 175, 55, 0.35);
     }
 
     .magic-card-img {
@@ -490,12 +527,13 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      padding: 6px;
     }
 
     .magic-card-img img {
       width: 100%;
       height: 100%;
-      object-fit: contain; /* Muestra toda la carta completa sin recortar los bordes */
+      object-fit: contain;
       display: block;
     }
 
@@ -503,6 +541,96 @@
       padding: 1.15rem 1.25rem;
     }
 
+    .card-hint {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.76rem;
+      color: var(--gold-soft);
+      opacity: 0.8;
+    }
+
+    /* MODAL DE CARTA EN GRANDE */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 8, 0.86);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: linear-gradient(160deg, #161221, #0c0a12);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(212, 175, 55, 0.25);
+    }
+
+    @media (max-width: 660px) {
+      .modal-box {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+    }
+
+    .modal-img-wrap {
+      background: #07050a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-img-wrap img {
+      max-width: 100%;
+      max-height: 430px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .modal-info {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(9, 8, 12, 0.85);
+      color: var(--gold-soft);
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-close:hover {
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* BARS */
     .bar-wrap {
       margin-top: 0.65rem;
     }
@@ -532,6 +660,13 @@
       height: 100%;
       background: linear-gradient(90deg, #1d4ed8, #60a5fa);
       width: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill-xp {
+      height: 100%;
+      background: linear-gradient(90deg, #92400e, #d4af37);
+      width: 0%;
       transition: width 0.3s ease;
     }
 
@@ -591,10 +726,17 @@
       border-bottom: none;
     }
 
+    .reino-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
     .mini-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
+      gap: 0.55rem;
       margin-top: 0.75rem;
     }
 
@@ -602,14 +744,23 @@
       background: #0c0a10;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.5rem;
+      padding: 0.45rem;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
+    }
+
+    .mini-card-item img {
+      width: 34px;
+      height: 44px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 0.2rem;
+      border-radius: 4px;
     }
 
     .mini-card-item strong {
       display: block;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--gold);
     }
 
@@ -640,6 +791,7 @@
         <span>UMBRA THRONE</span>
       </a>
       <nav>
+        <a href="#empezar">Cómo Empezar</a>
         <a href="#galeria">Tráiler & Región</a>
         <a href="#buscador">Consultar Jugador</a>
         <a href="#ranking">Ranking & Reinos</a>
@@ -697,6 +849,37 @@
       </div>
     </div>
 
+    <!-- COMO EMPEZAR EN 3 PASOS -->
+    <section id="empezar">
+      <div class="section-head">
+        <h2>Cómo Empezar en 3 Pasos</h2>
+        <p>Entra a la guerra en menos de 2 minutos desde cualquier visor de Second Life.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Llega al Santuario</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.35rem;">
+            Usa el botón <strong>Entrar al Sim (SLURL)</strong> para teletransportarte directo a la región <strong>Peaches</strong>.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Reclama tu HUD y Linaje</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.35rem;">
+            Equipa tu HUD oficial y elige tu estirpe: <strong>Vampiro, Lycan, Demonio o Bruja</strong>.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Lucha, Conquista y Reina</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.35rem;">
+            Gana <strong>+30 XP por kill PvP</strong> y <strong>+10 XP por conquista</strong> para desbloquear cartas mágicas o fundar tu Reino (500 XP).
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- GALERIA / TRAILER / SLURL -->
     <section id="galeria">
       <div class="section-head">
@@ -711,7 +894,7 @@
           <div class="video-frame">
             <iframe
               id="trailerIframe"
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0"
+              src="https://www.youtube.com/embed/tXK2rVfNV9A?rel=0"
               title="Tráiler Umbra Throne Second Life"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen>
@@ -783,7 +966,7 @@
     <section id="buscador">
       <div class="section-head">
         <h2>Consultar Guerrero y Estado del HUD</h2>
-        <p>Busca por nombre de avatar o UUID para ver linaje, XP, reino, cartas mágicas y vida/maná guardados.</p>
+        <p>Busca por nombre de avatar o UUID para ver linaje, progreso de XP, reino, cartas mágicas y vida/maná guardados.</p>
       </div>
       <div class="search-box">
         <form class="search-form" id="formBuscar">
@@ -804,6 +987,13 @@
                 ⚔️ <strong>Kills / Muertes:</strong> <span id="resKd">0 / 0</span><br>
                 🧪 <strong>Pociones de Maná:</strong> <span id="resPociones">0</span>
               </p>
+              <div class="bar-wrap">
+                <div class="bar-label">
+                  <span>👑 Progreso a Reino</span>
+                  <span id="resXpMetaTxt">0 / 500 XP</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill-xp" id="resXpBar"></div></div>
+              </div>
             </div>
 
             <div class="card">
@@ -832,12 +1022,30 @@
               <span class="tag">Mazo de Combate</span>
               <h3>Inventario de Cartas</h3>
               <div class="mini-cards">
-                <div class="mini-card-item"><strong id="cLamentos">0</strong>Lamentos</div>
-                <div class="mini-card-item"><strong id="cRegen">0</strong>Regen Maná</div>
-                <div class="mini-card-item"><strong id="cRobo">0</strong>Robo Vida</div>
-                <div class="mini-card-item"><strong id="cGrupo">0</strong>Cura Grupo</div>
-                <div class="mini-card-item"><strong id="cDano">0</strong>Daño X2</div>
-                <div class="mini-card-item"><strong id="cDivino">0</strong>Golpe Divino</div>
+                <div class="mini-card-item">
+                  <img src="lamentos.png" alt="Lamentos">
+                  <strong id="cLamentos">0</strong>Lamentos
+                </div>
+                <div class="mini-card-item">
+                  <img src="regen_mana.png" alt="Regen Maná">
+                  <strong id="cRegen">0</strong>Regen Maná
+                </div>
+                <div class="mini-card-item">
+                  <img src="robo_vida.png" alt="Robo Vida">
+                  <strong id="cRobo">0</strong>Robo Vida
+                </div>
+                <div class="mini-card-item">
+                  <img src="cura_grupo.png" alt="Cura Grupo">
+                  <strong id="cGrupo">0</strong>Cura Grupo
+                </div>
+                <div class="mini-card-item">
+                  <img src="dano_x2.png" alt="Daño X2">
+                  <strong id="cDano">0</strong>Daño X2
+                </div>
+                <div class="mini-card-item">
+                  <img src="golpe_divino.png" alt="Golpe Divino">
+                  <strong id="cDivino">0</strong>Golpe Divino
+                </div>
               </div>
             </div>
           </div>
@@ -877,7 +1085,7 @@
               <thead>
                 <tr>
                   <th>Reino Activo</th>
-                  <th>Monarca (Rey)</th>
+                  <th>Corte Real</th>
                 </tr>
               </thead>
               <tbody id="tablaReinos">
@@ -945,10 +1153,10 @@
     <section id="cartas">
       <div class="section-head">
         <h2>Las 6 Cartas Mágicas del HUD</h2>
-        <p>Adquiérelas con XP ganada en combate o mediante L$ directamente desde el sistema.</p>
+        <p>Pasa el mouse para agrandarlas o haz clic en cualquiera para verla en detalle. Adquiérelas con XP o L$ en el santuario.</p>
       </div>
       <div class="grid-3">
-        <div class="card magic-card">
+        <div class="card magic-card" data-carta="lamentos">
           <div class="magic-card-img">
             <img src="lamentos.png" alt="Carta Lamentos" loading="lazy">
           </div>
@@ -958,10 +1166,11 @@
             <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
               Maldición oscura que debilita y castiga al oponente en momentos críticos del enfrentamiento.
             </p>
+            <span class="card-hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
 
-        <div class="card magic-card">
+        <div class="card magic-card" data-carta="regen_mana">
           <div class="magic-card-img">
             <img src="regen_mana.png" alt="Carta Regen Maná" loading="lazy">
           </div>
@@ -971,10 +1180,11 @@
             <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
               Restaura tu reserva de energía arcana al instante para encadenar habilidades sin quedarte sin maná.
             </p>
+            <span class="card-hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
 
-        <div class="card magic-card">
+        <div class="card magic-card" data-carta="robo_vida">
           <div class="magic-card-img">
             <img src="robo_vida.png" alt="Carta Robo de Vida" loading="lazy">
           </div>
@@ -984,10 +1194,11 @@
             <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
               Absorbe vitalidad del rival al impactar y recupera tu propio HP en pleno combate.
             </p>
+            <span class="card-hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
 
-        <div class="card magic-card">
+        <div class="card magic-card" data-carta="cura_grupo">
           <div class="magic-card-img">
             <img src="cura_grupo.png" alt="Carta Cura de Grupo" loading="lazy">
           </div>
@@ -997,10 +1208,11 @@
             <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
               Restaura salud a tus aliados cercanos de party o reino durante asedios y batallas grupales.
             </p>
+            <span class="card-hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
 
-        <div class="card magic-card">
+        <div class="card magic-card" data-carta="dano_x2">
           <div class="magic-card-img">
             <img src="dano_x2.png" alt="Carta Daño X2" loading="lazy">
           </div>
@@ -1010,10 +1222,11 @@
             <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
               Duplica el poder ofensivo de tus ataques para romper líneas enemigas rápidamente.
             </p>
+            <span class="card-hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
 
-        <div class="card magic-card">
+        <div class="card magic-card" data-carta="golpe_divino">
           <div class="magic-card-img">
             <img src="golpe_divino.png" alt="Carta Golpe Divino" loading="lazy">
           </div>
@@ -1023,14 +1236,41 @@
             <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
               Impacto devastador de precisión suprema diseñado para rematar objetivos prioritarios.
             </p>
+            <span class="card-hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- MODAL VISOR DE CARTA -->
+  <div class="modal-overlay" id="modalCarta" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="btnCerrarModal" aria-label="Cerrar">×</button>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="Carta Mágica">
+      </div>
+      <div class="modal-info">
+        <div>
+          <span class="tag" id="modalLimite">Límite</span>
+          <h3 id="modalTitulo" style="font-size:1.55rem; color:var(--gold-soft); margin-bottom:0.65rem;">Carta</h3>
+          <p id="modalDesc" style="font-size:0.95rem; color:var(--text-muted);"></p>
+          <p style="margin-top:1rem; font-size:0.86rem; color:var(--text-main);">
+            💡 <strong>Cómo obtenerla:</strong> Disponible en el santuario principal mediante XP acumulada en combate o L$.
+          </p>
+        </div>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <a id="modalSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-primary" style="flex:1; text-align:center;">
+            Ir al Santuario (SLURL) ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="footer-links">
+      <a href="#empezar">Cómo Empezar</a>
       <a href="#galeria">Tráiler & SLURL</a>
       <a href="#buscador">Consultar Jugador</a>
       <a href="#ranking">Ranking</a>
@@ -1045,8 +1285,9 @@
     // =========================================================
     const APPS_SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbxL0k_oGziY-oxE5B5d-UYyQfgcMi0jUSXjMOOExogXL8VJh_aI91g0oHOocYGuOa__pQ/exec";
     const REGION_NOMBRE      = "Peaches";
-    const REGION_COORDS      = "128/128/25"; // X/Y/Z exactos de tu altar o punto de llegada
-    const YOUTUBE_TRAILER_ID = "tXK2rVfNV9A"; // Pon aquí el ID de tu video de YouTube (lo que va después de v=)
+    const REGION_COORDS      = "128/128/25";
+    const YOUTUBE_TRAILER_ID = "tXK2rVfNV9A";
+    const XP_META_REINO      = 500;
 
     // Aplicar configuración de SLURL y YouTube automáticamente
     const webSlurl = `https://maps.secondlife.com/secondlife/${encodeURIComponent(REGION_NOMBRE)}/${REGION_COORDS}`;
@@ -1055,6 +1296,7 @@
     document.getElementById("navSlurlBtn").href = webSlurl;
     document.getElementById("heroSlurlBtn").href = webSlurl;
     document.getElementById("cardSlurlBtn").href = webSlurl;
+    document.getElementById("modalSlurlBtn").href = webSlurl;
     document.getElementById("slurlTexto").textContent = rawSlurl;
     document.getElementById("trailerIframe").src = `https://www.youtube.com/embed/${YOUTUBE_TRAILER_ID}?rel=0`;
 
@@ -1063,6 +1305,70 @@
         this.textContent = "¡Copiado!";
         setTimeout(() => { this.textContent = "Copiar SLURL"; }, 2000);
       });
+    });
+
+    // Datos del modal de las 6 cartas
+    const CARTAS_INFO = {
+      lamentos: {
+        titulo: "💀 Lamentos",
+        img: "lamentos.png",
+        limite: "Máx. 1 en inventario",
+        desc: "Maldición oscura que debilita y castiga al oponente en momentos críticos del enfrentamiento."
+      },
+      regen_mana: {
+        titulo: "💧 Regen Maná",
+        img: "regen_mana.png",
+        limite: "Máx. 5 en inventario",
+        desc: "Restaura tu reserva de energía arcana al instante para encadenar habilidades sin quedarte sin maná."
+      },
+      robo_vida: {
+        titulo: "🩸 Robo de Vida",
+        img: "robo_vida.png",
+        limite: "Máx. 1 en inventario",
+        desc: "Absorbe vitalidad del rival al impactar y recupera tu propio HP en pleno combate."
+      },
+      cura_grupo: {
+        titulo: "✨ Cura de Grupo",
+        img: "cura_grupo.png",
+        limite: "Máx. 1 en inventario",
+        desc: "Restaura salud a tus aliados cercanos de party o reino durante asedios y batallas grupales."
+      },
+      dano_x2: {
+        titulo: "⚔️ Daño X2",
+        img: "dano_x2.png",
+        limite: "Máx. 1 en inventario",
+        desc: "Duplica el poder ofensivo de tus ataques para romper líneas enemigas rápidamente."
+      },
+      golpe_divino: {
+        titulo: "⚡ Golpe Divino",
+        img: "golpe_divino.png",
+        limite: "Máx. 1 en inventario",
+        desc: "Impacto devastador de precisión suprema diseñado para rematar objetivos prioritarios."
+      }
+    };
+
+    const modalCarta = document.getElementById("modalCarta");
+    const btnCerrarModal = document.getElementById("btnCerrarModal");
+
+    document.querySelectorAll(".magic-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const key = card.getAttribute("data-carta");
+        const info = CARTAS_INFO[key];
+        if (!info) return;
+        document.getElementById("modalImg").src = info.img;
+        document.getElementById("modalTitulo").textContent = info.titulo;
+        document.getElementById("modalLimite").textContent = info.limite;
+        document.getElementById("modalDesc").textContent = info.desc;
+        modalCarta.classList.add("open");
+      });
+    });
+
+    btnCerrarModal.addEventListener("click", () => modalCarta.classList.remove("open"));
+    modalCarta.addEventListener("click", (e) => {
+      if (e.target === modalCarta) modalCarta.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") modalCarta.classList.remove("open");
     });
 
     function llamarAppsScriptJSONP(params) {
@@ -1130,7 +1436,10 @@
           tbodyReinos.innerHTML = res.reinos.map(r => `
             <tr>
               <td><strong>${escapeHtml(r.nombre)}</strong></td>
-              <td>👑 ${escapeHtml(r.rey)}</td>
+              <td>
+                👑 ${escapeHtml(r.rey || "Vacante")}
+                <span class="reino-sub">⚔️ Der: ${escapeHtml(r.manoDer || "Vacante")} · 📜 Izq: ${escapeHtml(r.manoIzq || "Vacante")}</span>
+              </td>
             </tr>
           `).join("");
         }
@@ -1172,15 +1481,21 @@
         }
 
         const j = res.jugador;
+        const xpVal = Math.max(0, Number(j.xp ?? 0));
+        const xpPct = Math.min(100, Math.round((xpVal / XP_META_REINO) * 100));
+
         msg.textContent = "";
         document.getElementById("resRaza").textContent = j.raza;
         document.getElementById("resNombre").textContent = j.nombre;
         document.getElementById("resUuid").textContent = "UUID: " + j.uuid;
         document.getElementById("resReino").textContent = j.reino;
         document.getElementById("resRango").textContent = j.rango;
-        document.getElementById("resXp").textContent = j.xp;
+        document.getElementById("resXp").textContent = xpVal;
         document.getElementById("resKd").textContent = `${j.kills} / ${j.muertes}`;
         document.getElementById("resPociones").textContent = j.pociones;
+        document.getElementById("resXpMetaTxt").textContent =
+          xpVal >= XP_META_REINO ? `${xpVal} / ${XP_META_REINO} XP (¡Listo!)` : `${xpVal} / ${XP_META_REINO} XP`;
+        document.getElementById("resXpBar").style.width = xpPct + "%";
 
         const hp = Math.max(0, Math.min(100, Number(j.hp ?? 100)));
         const mana = Math.max(0, Math.min(100, Number(j.mana ?? 100)));
