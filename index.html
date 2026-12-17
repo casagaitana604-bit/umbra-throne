@@ -462,6 +462,41 @@
       transform: translateY(-2px);
     }
 
+    /* IMAGENES DE LAS 6 CARTAS MAGICAS */
+    .magic-card {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .magic-card-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #07050a;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .magic-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .magic-card:hover .magic-card-img img {
+      transform: scale(1.05);
+    }
+
+    .magic-card-body {
+      padding: 1.15rem 1.25rem;
+    }
+
     .bar-wrap {
       margin-top: 0.65rem;
     }
@@ -677,7 +712,7 @@
             </iframe>
           </div>
           <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.65rem;">
-            * Puedes cambiar el ID de YouTube en la variable <code>YOUTUBE_TRAILER_ID</code> al final del archivo.
+            Puedes cambiar el ID de YouTube en la variable <code>YOUTUBE_TRAILER_ID</code> al final del archivo.
           </p>
         </div>
 
@@ -907,47 +942,82 @@
         <p>Adquiérelas con XP ganada en combate o mediante L$ directamente desde el sistema.</p>
       </div>
       <div class="grid-3">
-        <div class="card">
-          <span class="tag">Máx. 1 en inventario</span>
-          <h3>💀 Lamentos</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
-            Maldición oscura que debilita y castiga al oponente en momentos críticos del enfrentamiento.
-          </p>
+        <div class="card magic-card">
+          <div class="magic-card-img">
+            <img src="cartas/lamentos.png" alt="Carta Lamentos" loading="lazy">
+          </div>
+          <div class="magic-card-body">
+            <span class="tag">Máx. 1 en inventario</span>
+            <h3>💀 Lamentos</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+              Maldición oscura que debilita y castiga al oponente en momentos críticos del enfrentamiento.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <span class="tag">Máx. 5 en inventario</span>
-          <h3>💧 Regen Maná</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
-            Restaura tu reserva de energía arcana al instante para encadenar habilidades sin quedarte sin maná.
-          </p>
+
+        <div class="card magic-card">
+          <div class="magic-card-img">
+            <img src="cartas/regen_mana.png" alt="Carta Regen Maná" loading="lazy">
+          </div>
+          <div class="magic-card-body">
+            <span class="tag">Máx. 5 en inventario</span>
+            <h3>💧 Regen Maná</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+              Restaura tu reserva de energía arcana al instante para encadenar habilidades sin quedarte sin maná.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <span class="tag">Máx. 1 en inventario</span>
-          <h3>🩸 Robo de Vida</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
-            Absorbe vitalidad del rival al impactar y recupera tu propio HP en pleno combate.
-          </p>
+
+        <div class="card magic-card">
+          <div class="magic-card-img">
+            <img src="cartas/robo_vida.png" alt="Carta Robo de Vida" loading="lazy">
+          </div>
+          <div class="magic-card-body">
+            <span class="tag">Máx. 1 en inventario</span>
+            <h3>🩸 Robo de Vida</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+              Absorbe vitalidad del rival al impactar y recupera tu propio HP en pleno combate.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <span class="tag">Máx. 1 en inventario</span>
-          <h3>✨ Cura de Grupo</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
-            Restaura salud a tus aliados cercanos de party o reino durante asedios y batallas grupales.
-          </p>
+
+        <div class="card magic-card">
+          <div class="magic-card-img">
+            <img src="cartas/cura_grupo.png" alt="Carta Cura de Grupo" loading="lazy">
+          </div>
+          <div class="magic-card-body">
+            <span class="tag">Máx. 1 en inventario</span>
+            <h3>✨ Cura de Grupo</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+              Restaura salud a tus aliados cercanos de party o reino durante asedios y batallas grupales.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <span class="tag">Máx. 1 en inventario</span>
-          <h3>⚔️ Daño X2</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
-            Duplica el poder ofensivo de tus ataques para romper líneas enemigas rápidamente.
-          </p>
+
+        <div class="card magic-card">
+          <div class="magic-card-img">
+            <img src="cartas/dano_x2.png" alt="Carta Daño X2" loading="lazy">
+          </div>
+          <div class="magic-card-body">
+            <span class="tag">Máx. 1 en inventario</span>
+            <h3>⚔️ Daño X2</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+              Duplica el poder ofensivo de tus ataques para romper líneas enemigas rápidamente.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <span class="tag">Máx. 1 en inventario</span>
-          <h3>⚡ Golpe Divino</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
-            Impacto devastador de precisión suprema diseñado para rematar objetivos prioritarios.
-          </p>
+
+        <div class="card magic-card">
+          <div class="magic-card-img">
+            <img src="cartas/golpe_divino.png" alt="Carta Golpe Divino" loading="lazy">
+          </div>
+          <div class="magic-card-body">
+            <span class="tag">Máx. 1 en inventario</span>
+            <h3>⚡ Golpe Divino</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+              Impacto devastador de precisión suprema diseñado para rematar objetivos prioritarios.
+            </p>
+          </div>
         </div>
       </div>
     </section>
