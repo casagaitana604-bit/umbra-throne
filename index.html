@@ -96,9 +96,9 @@
 
     nav {
       display: flex;
-      gap: 1.15rem;
+      gap: 1rem;
       flex-wrap: wrap;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
@@ -108,17 +108,30 @@
 
     .nav-actions {
       display: flex;
-      gap: 0.6rem;
+      gap: 0.55rem;
+      align-items: center;
       flex-wrap: wrap;
+    }
+
+    .lang-select {
+      background: #14111c;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-soft);
+      padding: 0.42rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
     }
 
     .btn-store {
       background: linear-gradient(135deg, #991b1b, #7f1d1d);
       border: 1px solid rgba(212, 175, 55, 0.45);
       color: #fff;
-      padding: 0.5rem 0.95rem;
+      padding: 0.5rem 0.9rem;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -132,9 +145,9 @@
       background: linear-gradient(135deg, #1e1b2e, #2e1065);
       border: 1px solid rgba(212, 175, 55, 0.55);
       color: var(--gold-soft);
-      padding: 0.5rem 0.95rem;
+      padding: 0.5rem 0.9rem;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
@@ -281,7 +294,7 @@
       font-size: 0.92rem;
     }
 
-    /* COMO EMPEZAR (3 PASOS) */
+    /* COMO EMPEZAR */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -293,7 +306,6 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.35rem;
-      position: relative;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
@@ -472,6 +484,24 @@
       opacity: 0.92;
     }
 
+    .btn-small {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--gold-soft);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-small:hover, .btn-small.active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: #fff;
+    }
+
     .player-result {
       margin-top: 1.5rem;
       display: none;
@@ -496,6 +526,31 @@
     .card:hover {
       border-color: rgba(212, 175, 55, 0.45);
       transform: translateY(-2px);
+    }
+
+    /* TOOLBAR RANKING */
+    .ranking-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .sync-info {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
     }
 
     /* IMAGENES DE LAS 6 CARTAS MAGICAS */
@@ -549,7 +604,7 @@
       opacity: 0.8;
     }
 
-    /* MODAL DE CARTA EN GRANDE */
+    /* MODAL */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -670,7 +725,7 @@
       transition: width 0.3s ease;
     }
 
-    /* GRID LINAJES Y CARTAS */
+    /* GRIDS */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -764,6 +819,43 @@
       color: var(--gold);
     }
 
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      transition: border-color 0.2s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--gold-soft);
+      list-style: none;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item p {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       margin-top: 3rem;
@@ -791,15 +883,21 @@
         <span>UMBRA THRONE</span>
       </a>
       <nav>
-        <a href="#empezar">Cómo Empezar</a>
-        <a href="#galeria">Tráiler & Región</a>
-        <a href="#buscador">Consultar Jugador</a>
-        <a href="#ranking">Ranking & Reinos</a>
-        <a href="#linajes">Linajes</a>
-        <a href="#cartas">Cartas Mágicas</a>
+        <a href="#empezar" data-i18n="nav_start">Cómo Empezar</a>
+        <a href="#galeria" data-i18n="nav_media">Tráiler & Región</a>
+        <a href="#buscador" data-i18n="nav_search">Consultar Jugador</a>
+        <a href="#ranking" data-i18n="nav_rank">Ranking & Reinos</a>
+        <a href="#linajes" data-i18n="nav_races">Linajes</a>
+        <a href="#cartas" data-i18n="nav_cards">Cartas Mágicas</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <a id="navSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-slurl">
+        <select id="langSelect" class="lang-select" aria-label="Idioma">
+          <option value="es">🇪🇸 ES</option>
+          <option value="en">🇺🇸 EN</option>
+          <option value="pt">🇧🇷 PT</option>
+        </select>
+        <a id="navSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-slurl" data-i18n="btn_enter_sim">
           Entrar al Sim ↗
         </a>
         <a href="https://casagaitana604-bit.github.io/pixel-store/" target="_blank" class="btn-store">
@@ -814,37 +912,37 @@
     <div class="hero">
       <div class="badge-live">
         <span class="dot"></span>
-        <span id="statusTexto">Conectando con la base de datos de Second Life...</span>
+        <span id="statusTexto" data-i18n="status_connecting">Conectando con la base de datos de Second Life...</span>
       </div>
       <h1>UMBRA THRONE</h1>
-      <p>
+      <p data-i18n="hero_desc">
         Sistema de Combate Medieval, Conquista de Sims, Linajes Sobrenaturales y Monarquía en Second Life.
         Sincronizado en tiempo real con tu HUD, tus cartas mágicas y tu estado de batalla.
       </p>
       <div class="hero-cta-row">
-        <a id="heroSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-hero-main">
+        <a id="heroSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-hero-main" data-i18n="hero_cta_slurl">
           ⚡ Teletransportarse a la Región (SLURL)
         </a>
-        <a href="#buscador" class="btn-hero-sec">
+        <a href="#buscador" class="btn-hero-sec" data-i18n="hero_cta_search">
           🔍 Buscar mi Guerrero
         </a>
       </div>
       <div class="hero-stats">
         <div class="stat-pill">
           <div class="val" id="statJugadores">-</div>
-          <div class="lbl">Guerreros Activos</div>
+          <div class="lbl" data-i18n="stat_players">Guerreros Activos</div>
         </div>
         <div class="stat-pill">
           <div class="val" id="statReinos">-</div>
-          <div class="lbl">Reinos Activos</div>
+          <div class="lbl" data-i18n="stat_kingdoms">Reinos Activos</div>
         </div>
         <div class="stat-pill">
           <div class="val" id="statSims">-</div>
-          <div class="lbl">Sims Conquistados</div>
+          <div class="lbl" data-i18n="stat_sims">Sims Conquistados</div>
         </div>
         <div class="stat-pill">
           <div class="val" id="statVersion">v1.0</div>
-          <div class="lbl">Versión Oficial HUD</div>
+          <div class="lbl" data-i18n="stat_ver">Versión Oficial HUD</div>
         </div>
       </div>
     </div>
@@ -852,29 +950,29 @@
     <!-- COMO EMPEZAR EN 3 PASOS -->
     <section id="empezar">
       <div class="section-head">
-        <h2>Cómo Empezar en 3 Pasos</h2>
-        <p>Entra a la guerra en menos de 2 minutos desde cualquier visor de Second Life.</p>
+        <h2 data-i18n="start_title">Cómo Empezar en 3 Pasos</h2>
+        <p data-i18n="start_sub">Entra a la guerra en menos de 2 minutos desde cualquier visor de Second Life.</p>
       </div>
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">1</div>
-          <h3>Llega al Santuario</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.35rem;">
-            Usa el botón <strong>Entrar al Sim (SLURL)</strong> para teletransportarte directo a la región <strong>Peaches</strong>.
+          <h3 data-i18n="step1_t">Llega al Santuario</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.35rem;" data-i18n="step1_d">
+            Usa el botón Entrar al Sim (SLURL) para teletransportarte directo a la región Peaches.
           </p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3>Reclama tu HUD y Linaje</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.35rem;">
-            Equipa tu HUD oficial y elige tu estirpe: <strong>Vampiro, Lycan, Demonio o Bruja</strong>.
+          <h3 data-i18n="step2_t">Reclama tu HUD y Linaje</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.35rem;" data-i18n="step2_d">
+            Equipa tu HUD oficial y elige tu estirpe: Vampiro, Lycan, Demonio o Bruja.
           </p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3>Lucha, Conquista y Reina</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.35rem;">
-            Gana <strong>+30 XP por kill PvP</strong> y <strong>+10 XP por conquista</strong> para desbloquear cartas mágicas o fundar tu Reino (500 XP).
+          <h3 data-i18n="step3_t">Lucha, Conquista y Reina</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.35rem;" data-i18n="step3_d">
+            Gana +30 XP por kill PvP y +10 XP por conquista para desbloquear cartas mágicas o fundar tu Reino (500 XP).
           </p>
         </div>
       </div>
@@ -883,14 +981,14 @@
     <!-- GALERIA / TRAILER / SLURL -->
     <section id="galeria">
       <div class="section-head">
-        <h2>Tráiler Oficial, Galería y Portal a Second Life</h2>
-        <p>Mira el sistema en acción y salta directamente al santuario principal para reclamar tu HUD y elegir linaje.</p>
+        <h2 data-i18n="media_title">Tráiler Oficial, Galería y Portal a Second Life</h2>
+        <p data-i18n="media_sub">Mira el sistema en acción y salta directamente al santuario principal para reclamar tu HUD y elegir linaje.</p>
       </div>
 
       <div class="media-grid">
         <div class="card">
-          <span class="tag">Showcase Oficial</span>
-          <h3 style="margin-bottom:0.75rem;">Tráiler de Combate y Conquista</h3>
+          <span class="tag" data-i18n="media_tag">Showcase Oficial</span>
+          <h3 style="margin-bottom:0.75rem;" data-i18n="media_video_t">Tráiler de Combate y Conquista</h3>
           <div class="video-frame">
             <iframe
               id="trailerIframe"
@@ -900,23 +998,23 @@
               allowfullscreen>
             </iframe>
           </div>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.65rem;">
-            Puedes cambiar el ID de YouTube en la variable <code>YOUTUBE_TRAILER_ID</code> al final del archivo.
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.65rem;" data-i18n="media_video_note">
+            Puedes cambiar el ID de YouTube en la variable YOUTUBE_TRAILER_ID al final del archivo.
           </p>
         </div>
 
         <div class="portal-box">
           <div>
-            <span class="tag">Acceso Directo In-World</span>
-            <h3 style="font-size:1.35rem; color:#fff;">Santuario Principal · Región Peaches</h3>
-            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:0.55rem;">
+            <span class="tag" data-i18n="portal_tag">Acceso Directo In-World</span>
+            <h3 style="font-size:1.35rem; color:#fff;" data-i18n="portal_title">Santuario Principal · Región Peaches</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:0.55rem;" data-i18n="portal_sub">
               En el altar central podrás:
             </p>
             <ul style="margin:0.6rem 0 0 1.15rem; font-size:0.88rem; color:var(--text-main);">
-              <li>Obtener o actualizar tu <strong>HUD de Combate</strong> a la última versión.</li>
-              <li>Elegir tu linaje: <strong>Vampiro, Lycan, Demonio o Bruja</strong>.</li>
-              <li>Fundar tu propio <strong>Reino</strong> (500 XP) o jurar lealtad a un Monarca.</li>
-              <li>Adquirir <strong>Cartas Mágicas</strong> y pociones de maná.</li>
+              <li data-i18n="portal_li1">Obtener o actualizar tu HUD de Combate a la última versión.</li>
+              <li data-i18n="portal_li2">Elegir tu linaje: Vampiro, Lycan, Demonio o Bruja.</li>
+              <li data-i18n="portal_li3">Fundar tu propio Reino (500 XP) o jurar lealtad a un Monarca.</li>
+              <li data-i18n="portal_li4">Adquirir Cartas Mágicas y pociones de maná.</li>
             </ul>
             <div class="slurl-code" id="slurlTexto">
               secondlife://Peaches/128/128/25
@@ -924,10 +1022,10 @@
           </div>
 
           <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.5rem;">
-            <a id="cardSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-primary" style="flex:1; text-align:center;">
+            <a id="cardSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-primary" style="flex:1; text-align:center;" data-i18n="btn_open_slurl">
               Abrir SLURL en Visor ↗
             </a>
-            <button type="button" id="btnCopiarSlurl" class="btn-hero-sec" style="padding:0.75rem 1rem; font-size:0.85rem;">
+            <button type="button" id="btnCopiarSlurl" class="btn-hero-sec" style="padding:0.75rem 1rem; font-size:0.85rem;" data-i18n="btn_copy_slurl">
               Copiar SLURL
             </button>
           </div>
@@ -937,25 +1035,25 @@
       <div class="gallery-grid">
         <div class="gallery-card">
           <div class="gallery-thumb" style="background-image: linear-gradient(135deg, #450a0a, #1e1b4b);">
-            <span>⚔️ Duelos con Espada y Escudo</span>
+            <span data-i18n="gal1_t">⚔️ Duelos con Espada y Escudo</span>
           </div>
-          <div class="gallery-body">
+          <div class="gallery-body" data-i18n="gal1_d">
             Combate cuerpo a cuerpo con detección de impacto, bloqueo activo con escudo y golpes ineludibles.
           </div>
         </div>
         <div class="gallery-card">
           <div class="gallery-thumb" style="background-image: linear-gradient(135deg, #3b0764, #7f1d1d);">
-            <span>🔮 Mazo de 6 Cartas Mágicas</span>
+            <span data-i18n="gal2_t">🔮 Mazo de 6 Cartas Mágicas</span>
           </div>
-          <div class="gallery-body">
+          <div class="gallery-body" data-i18n="gal2_d">
             Activa habilidades tácticas desde tu HUD: Lamentos, Regen Maná, Robo de Vida, Cura Grupo, Daño X2 y Golpe Divino.
           </div>
         </div>
         <div class="gallery-card">
           <div class="gallery-thumb" style="background-image: linear-gradient(135deg, #422006, #1f2937);">
-            <span>👑 Conquista de Sims y Monarquía</span>
+            <span data-i18n="gal3_t">👑 Conquista de Sims y Monarquía</span>
           </div>
-          <div class="gallery-body">
+          <div class="gallery-body" data-i18n="gal3_d">
             Reclama regiones enteras para tu corona, nombra Mano Derecha, Mano Izquierda y hasta 4 Capitanes.
           </div>
         </div>
@@ -965,31 +1063,36 @@
     <!-- BUSCADOR EN VIVO -->
     <section id="buscador">
       <div class="section-head">
-        <h2>Consultar Guerrero y Estado del HUD</h2>
-        <p>Busca por nombre de avatar o UUID para ver linaje, progreso de XP, reino, cartas mágicas y vida/maná guardados.</p>
+        <h2 data-i18n="search_title">Consultar Guerrero y Estado del HUD</h2>
+        <p data-i18n="search_sub">Busca por nombre de avatar o UUID para ver linaje, progreso de XP, reino, cartas mágicas y vida/maná guardados.</p>
       </div>
       <div class="search-box">
         <form class="search-form" id="formBuscar">
-          <input type="text" id="inputBusqueda" placeholder="Escribe tu nombre de avatar o UUID de Second Life..." required />
-          <button type="submit" class="btn-primary">Consultar en Sheets</button>
+          <input type="text" id="inputBusqueda" data-i18n-placeholder="search_ph" placeholder="Escribe tu nombre de avatar o UUID de Second Life..." required />
+          <button type="submit" class="btn-primary" data-i18n="search_btn">Consultar en Sheets</button>
         </form>
         <div id="mensajeBusqueda" style="margin-top:0.85rem; font-size:0.9rem; color:var(--text-muted);"></div>
 
         <div class="player-result" id="resultadoJugador">
+          <div style="display:flex; justify-content:flex-end; margin-bottom:0.85rem;">
+            <button type="button" id="btnCopiarPerfil" class="btn-small" data-i18n="btn_share_profile">
+              🔗 Copiar link de mi perfil
+            </button>
+          </div>
           <div class="player-grid">
             <div class="card">
               <span class="tag" id="resRaza">Sin Linaje</span>
               <h3 id="resNombre" style="font-size:1.3rem; color:#fff;">-</h3>
               <p style="font-size:0.8rem; color:var(--text-muted); word-break:break-all;" id="resUuid">-</p>
               <p style="margin-top:0.75rem; font-size:0.9rem;">
-                🏰 <strong>Reino:</strong> <span id="resReino">Sin Reino</span> (<span id="resRango">Ninguno</span>)<br>
-                ✨ <strong>XP Total:</strong> <span id="resXp" style="color:var(--gold); font-weight:700;">0</span> XP<br>
-                ⚔️ <strong>Kills / Muertes:</strong> <span id="resKd">0 / 0</span><br>
-                🧪 <strong>Pociones de Maná:</strong> <span id="resPociones">0</span>
+                🏰 <strong data-i18n="lbl_kingdom">Reino:</strong> <span id="resReino">Sin Reino</span> (<span id="resRango">Ninguno</span>)<br>
+                ✨ <strong data-i18n="lbl_xp">XP Total:</strong> <span id="resXp" style="color:var(--gold); font-weight:700;">0</span> XP<br>
+                ⚔️ <strong data-i18n="lbl_kd">Kills / Muertes:</strong> <span id="resKd">0 / 0</span><br>
+                🧪 <strong data-i18n="lbl_potions">Pociones de Maná:</strong> <span id="resPociones">0</span>
               </p>
               <div class="bar-wrap">
                 <div class="bar-label">
-                  <span>👑 Progreso a Reino</span>
+                  <span data-i18n="lbl_xp_goal">👑 Progreso a Reino</span>
                   <span id="resXpMetaTxt">0 / 500 XP</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill-xp" id="resXpBar"></div></div>
@@ -998,17 +1101,17 @@
 
             <div class="card">
               <span class="tag">Memoria Estado_HUD</span>
-              <h3>Estado Guardado del HUD</h3>
+              <h3 data-i18n="hud_state_title">Estado Guardado del HUD</h3>
               <div class="bar-wrap">
                 <div class="bar-label">
-                  <span>❤️ Salud (HP)</span>
+                  <span data-i18n="lbl_hp">❤️ Salud (HP)</span>
                   <span id="resHpTxt">100 / 100</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill-hp" id="resHpBar"></div></div>
               </div>
               <div class="bar-wrap">
                 <div class="bar-label">
-                  <span>💧 Maná</span>
+                  <span data-i18n="lbl_mana">💧 Maná</span>
                   <span id="resManaTxt">100 / 100</span>
                 </div>
                 <div class="bar-track"><div class="bar-fill-mana" id="resManaBar"></div></div>
@@ -1019,32 +1122,32 @@
             </div>
 
             <div class="card">
-              <span class="tag">Mazo de Combate</span>
-              <h3>Inventario de Cartas</h3>
+              <span class="tag" data-i18n="deck_tag">Mazo de Combate</span>
+              <h3 data-i18n="deck_title">Inventario de Cartas</h3>
               <div class="mini-cards">
                 <div class="mini-card-item">
                   <img src="lamentos.png" alt="Lamentos">
-                  <strong id="cLamentos">0</strong>Lamentos
+                  <strong id="cLamentos">0</strong><span data-i18n="c_lamentos_short">Lamentos</span>
                 </div>
                 <div class="mini-card-item">
                   <img src="regen_mana.png" alt="Regen Maná">
-                  <strong id="cRegen">0</strong>Regen Maná
+                  <strong id="cRegen">0</strong><span data-i18n="c_regen_short">Regen Maná</span>
                 </div>
                 <div class="mini-card-item">
                   <img src="robo_vida.png" alt="Robo Vida">
-                  <strong id="cRobo">0</strong>Robo Vida
+                  <strong id="cRobo">0</strong><span data-i18n="c_robo_short">Robo Vida</span>
                 </div>
                 <div class="mini-card-item">
                   <img src="cura_grupo.png" alt="Cura Grupo">
-                  <strong id="cGrupo">0</strong>Cura Grupo
+                  <strong id="cGrupo">0</strong><span data-i18n="c_grupo_short">Cura Grupo</span>
                 </div>
                 <div class="mini-card-item">
                   <img src="dano_x2.png" alt="Daño X2">
-                  <strong id="cDano">0</strong>Daño X2
+                  <strong id="cDano">0</strong><span data-i18n="c_dano_short">Daño X2</span>
                 </div>
                 <div class="mini-card-item">
                   <img src="golpe_divino.png" alt="Golpe Divino">
-                  <strong id="cDivino">0</strong>Golpe Divino
+                  <strong id="cDivino">0</strong><span data-i18n="c_divino_short">Golpe Divino</span>
                 </div>
               </div>
             </div>
@@ -1056,8 +1159,22 @@
     <!-- RANKING Y REINOS -->
     <section id="ranking">
       <div class="section-head">
-        <h2>Salón de la Fama y Reinos Activos</h2>
-        <p>Clasificación actualizada directamente desde las hojas <code>Cuentas</code>, <code>Reinos</code> y <code>Dominio_Sims</code>.</p>
+        <h2 data-i18n="rank_title">Salón de la Fama y Reinos Activos</h2>
+        <p data-i18n="rank_sub">Clasificación actualizada directamente desde las hojas Cuentas, Reinos y Dominio_Sims.</p>
+      </div>
+
+      <div class="ranking-toolbar">
+        <div class="filter-group" id="filtrosRaza">
+          <button type="button" class="btn-small active" data-raza="ALL" data-i18n="f_all">Todos</button>
+          <button type="button" class="btn-small" data-raza="Vampiro">🦇 Vampiro</button>
+          <button type="button" class="btn-small" data-raza="Lycan">🐺 Lycan</button>
+          <button type="button" class="btn-small" data-raza="Demonio">🔥 Demonio</button>
+          <button type="button" class="btn-small" data-raza="Bruja">🔮 Bruja</button>
+        </div>
+        <div class="sync-info">
+          <span id="ultimaSyncTxt">-</span>
+          <button type="button" id="btnRefrescar" class="btn-small" data-i18n="btn_refresh">↻ Actualizar datos</button>
+        </div>
       </div>
 
       <div class="grid-3" style="grid-template-columns: 1.4fr 1fr;">
@@ -1066,9 +1183,9 @@
             <thead>
               <tr>
                 <th>#</th>
-                <th>Guerrero</th>
-                <th>Linaje</th>
-                <th>Reino</th>
+                <th data-i18n="th_warrior">Guerrero</th>
+                <th data-i18n="th_race">Linaje</th>
+                <th data-i18n="th_kingdom">Reino</th>
                 <th>Kills</th>
                 <th>XP</th>
               </tr>
@@ -1084,8 +1201,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>Reino Activo</th>
-                  <th>Corte Real</th>
+                  <th data-i18n="th_active_k">Reino Activo</th>
+                  <th data-i18n="th_court">Corte Real</th>
                 </tr>
               </thead>
               <tbody id="tablaReinos">
@@ -1098,8 +1215,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>Sim Dominado</th>
-                  <th>Reino Dueño</th>
+                  <th data-i18n="th_sim">Sim Dominado</th>
+                  <th data-i18n="th_owner">Reino Dueño</th>
                 </tr>
               </thead>
               <tbody id="tablaSims">
@@ -1114,35 +1231,35 @@
     <!-- LINAJES -->
     <section id="linajes">
       <div class="section-head">
-        <h2>Los 4 Linajes de Umbra Throne</h2>
-        <p>Elige tu estirpe en el altar del sistema (+30 XP por kill PvP · +10 XP por conquista · 500 XP para fundar Reino).</p>
+        <h2 data-i18n="races_title">Los 4 Linajes de Umbra Throne</h2>
+        <p data-i18n="races_sub">Elige tu estirpe en el altar del sistema (+30 XP por kill PvP · +10 XP por conquista · 500 XP para fundar Reino).</p>
       </div>
       <div class="grid-4">
         <div class="card">
-          <span class="tag">Linaje Nocturno</span>
+          <span class="tag" data-i18n="r1_tag">Linaje Nocturno</span>
           <h3>🦇 Vampiro</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;" data-i18n="r1_d">
             Depredador inmortal capaz de drenar la sangre de víctimas externas y sostenerse en duelos prolongados.
           </p>
         </div>
         <div class="card">
-          <span class="tag">Linaje Salvaje</span>
+          <span class="tag" data-i18n="r2_tag">Linaje Salvaje</span>
           <h3>🐺 Lycan</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;" data-i18n="r2_d">
             Fuerza bruta y resistencia feroz en combate cuerpo a cuerpo con espada y embestidas implacables.
           </p>
         </div>
         <div class="card">
-          <span class="tag">Linaje Infernal</span>
+          <span class="tag" data-i18n="r3_tag">Linaje Infernal</span>
           <h3>🔥 Demonio</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;" data-i18n="r3_d">
             Dominio ofensivo de alto impacto y presión constante sobre las defensas y bloqueos enemigos.
           </p>
         </div>
         <div class="card">
-          <span class="tag">Linaje Arcano</span>
+          <span class="tag" data-i18n="r4_tag">Linaje Arcano</span>
           <h3>🔮 Bruja</h3>
-          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;" data-i18n="r4_d">
             Maestría en canalización de maná, hechizos de apoyo grupal y control táctico mediante cartas mágicas.
           </p>
         </div>
@@ -1152,8 +1269,8 @@
     <!-- CARTAS MAGICAS -->
     <section id="cartas">
       <div class="section-head">
-        <h2>Las 6 Cartas Mágicas del HUD</h2>
-        <p>Pasa el mouse para agrandarlas o haz clic en cualquiera para verla en detalle. Adquiérelas con XP o L$ en el santuario.</p>
+        <h2 data-i18n="cards_title">Las 6 Cartas Mágicas del HUD</h2>
+        <p data-i18n="cards_sub">Pasa el mouse para agrandarlas o haz clic en cualquiera para verla en detalle. Adquiérelas con XP o L$ en el santuario.</p>
       </div>
       <div class="grid-3">
         <div class="card magic-card" data-carta="lamentos">
@@ -1161,12 +1278,12 @@
             <img src="lamentos.png" alt="Carta Lamentos" loading="lazy">
           </div>
           <div class="magic-card-body">
-            <span class="tag">Máx. 1 en inventario</span>
-            <h3>💀 Lamentos</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            <span class="tag" data-i18n="lim_1">Máx. 1 en inventario</span>
+            <h3 data-i18n="c1_t">💀 Lamentos</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;" data-i18n="c1_d">
               Maldición oscura que debilita y castiga al oponente en momentos críticos del enfrentamiento.
             </p>
-            <span class="card-hint">🔍 Clic para ver en grande</span>
+            <span class="card-hint" data-i18n="card_hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
 
@@ -1175,12 +1292,12 @@
             <img src="regen_mana.png" alt="Carta Regen Maná" loading="lazy">
           </div>
           <div class="magic-card-body">
-            <span class="tag">Máx. 5 en inventario</span>
-            <h3>💧 Regen Maná</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            <span class="tag" data-i18n="lim_5">Máx. 5 en inventario</span>
+            <h3 data-i18n="c2_t">💧 Regen Maná</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;" data-i18n="c2_d">
               Restaura tu reserva de energía arcana al instante para encadenar habilidades sin quedarte sin maná.
             </p>
-            <span class="card-hint">🔍 Clic para ver en grande</span>
+            <span class="card-hint" data-i18n="card_hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
 
@@ -1189,12 +1306,12 @@
             <img src="robo_vida.png" alt="Carta Robo de Vida" loading="lazy">
           </div>
           <div class="magic-card-body">
-            <span class="tag">Máx. 1 en inventario</span>
-            <h3>🩸 Robo de Vida</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            <span class="tag" data-i18n="lim_1">Máx. 1 en inventario</span>
+            <h3 data-i18n="c3_t">🩸 Robo de Vida</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;" data-i18n="c3_d">
               Absorbe vitalidad del rival al impactar y recupera tu propio HP en pleno combate.
             </p>
-            <span class="card-hint">🔍 Clic para ver en grande</span>
+            <span class="card-hint" data-i18n="card_hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
 
@@ -1203,12 +1320,12 @@
             <img src="cura_grupo.png" alt="Carta Cura de Grupo" loading="lazy">
           </div>
           <div class="magic-card-body">
-            <span class="tag">Máx. 1 en inventario</span>
-            <h3>✨ Cura de Grupo</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            <span class="tag" data-i18n="lim_1">Máx. 1 en inventario</span>
+            <h3 data-i18n="c4_t">✨ Cura de Grupo</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;" data-i18n="c4_d">
               Restaura salud a tus aliados cercanos de party o reino durante asedios y batallas grupales.
             </p>
-            <span class="card-hint">🔍 Clic para ver en grande</span>
+            <span class="card-hint" data-i18n="card_hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
 
@@ -1217,12 +1334,12 @@
             <img src="dano_x2.png" alt="Carta Daño X2" loading="lazy">
           </div>
           <div class="magic-card-body">
-            <span class="tag">Máx. 1 en inventario</span>
-            <h3>⚔️ Daño X2</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            <span class="tag" data-i18n="lim_1">Máx. 1 en inventario</span>
+            <h3 data-i18n="c5_t">⚔️ Daño X2</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;" data-i18n="c5_d">
               Duplica el poder ofensivo de tus ataques para romper líneas enemigas rápidamente.
             </p>
-            <span class="card-hint">🔍 Clic para ver en grande</span>
+            <span class="card-hint" data-i18n="card_hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
 
@@ -1231,14 +1348,40 @@
             <img src="golpe_divino.png" alt="Carta Golpe Divino" loading="lazy">
           </div>
           <div class="magic-card-body">
-            <span class="tag">Máx. 1 en inventario</span>
-            <h3>⚡ Golpe Divino</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;">
+            <span class="tag" data-i18n="lim_1">Máx. 1 en inventario</span>
+            <h3 data-i18n="c6_t">⚡ Golpe Divino</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.4rem;" data-i18n="c6_d">
               Impacto devastador de precisión suprema diseñado para rematar objetivos prioritarios.
             </p>
-            <span class="card-hint">🔍 Clic para ver en grande</span>
+            <span class="card-hint" data-i18n="card_hint">🔍 Clic para ver en grande</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-head">
+        <h2 data-i18n="faq_title">Preguntas Frecuentes (FAQ)</h2>
+        <p data-i18n="faq_sub">Respuestas rápidas sobre XP, reinos, linajes y combate.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary data-i18n="q1">¿Cómo gano XP rápidamente?</summary>
+          <p data-i18n="a1">Cada victoria en combate PvP contra otro jugador registrado otorga +30 XP, y cada sim conquistado para tu reino otorga +10 XP.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q2">¿Qué necesito para fundar mi propio Reino?</summary>
+          <p data-i18n="a2">Necesitas acumular 500 XP, tener el sello oficial de fundación, no pertenecer a otro reino y no tener una penalización de 24 horas activa.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q3">¿Qué pasa si abandono un Reino o me expulsan?</summary>
+          <p data-i18n="a3">Se aplica una penalización temporal de 24 horas antes de poder unirte a otro reino o fundar uno nuevo.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q4">¿Puedo cambiar de linaje después de elegir?</summary>
+          <p data-i18n="a4">Sí, puedes cambiar entre Vampiro, Lycan, Demonio y Bruja desde el sistema pagando 200 XP o mediante L$.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -1255,12 +1398,12 @@
           <span class="tag" id="modalLimite">Límite</span>
           <h3 id="modalTitulo" style="font-size:1.55rem; color:var(--gold-soft); margin-bottom:0.65rem;">Carta</h3>
           <p id="modalDesc" style="font-size:0.95rem; color:var(--text-muted);"></p>
-          <p style="margin-top:1rem; font-size:0.86rem; color:var(--text-main);">
-            💡 <strong>Cómo obtenerla:</strong> Disponible en el santuario principal mediante XP acumulada en combate o L$.
+          <p style="margin-top:1rem; font-size:0.86rem; color:var(--text-main);" data-i18n="modal_how">
+            💡 Cómo obtenerla: Disponible en el santuario principal mediante XP acumulada en combate o L$.
           </p>
         </div>
         <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-          <a id="modalSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-primary" style="flex:1; text-align:center;">
+          <a id="modalSlurlBtn" href="https://maps.secondlife.com/secondlife/Peaches/128/128/25" target="_blank" class="btn-primary" style="flex:1; text-align:center;" data-i18n="modal_btn">
             Ir al Santuario (SLURL) ↗
           </a>
         </div>
@@ -1270,26 +1413,221 @@
 
   <footer>
     <div class="footer-links">
-      <a href="#empezar">Cómo Empezar</a>
-      <a href="#galeria">Tráiler & SLURL</a>
-      <a href="#buscador">Consultar Jugador</a>
-      <a href="#ranking">Ranking</a>
+      <a href="#empezar" data-i18n="nav_start">Cómo Empezar</a>
+      <a href="#galeria" data-i18n="nav_media">Tráiler & SLURL</a>
+      <a href="#buscador" data-i18n="nav_search">Consultar Jugador</a>
+      <a href="#ranking" data-i18n="nav_rank">Ranking</a>
       <a href="https://casagaitana604-bit.github.io/pixel-store/" target="_blank">DARK REALMS</a>
     </div>
     <p>UMBRA THRONE &copy; 2026 — DARK REALMS RPG & Combate Medieval en Second Life</p>
   </footer>
 
   <script>
-    // =========================================================
-    // CONFIGURACIÓN RÁPIDA (EDITA AQUÍ TU TRÁILER Y COORDENADAS)
-    // =========================================================
     const APPS_SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbxL0k_oGziY-oxE5B5d-UYyQfgcMi0jUSXjMOOExogXL8VJh_aI91g0oHOocYGuOa__pQ/exec";
     const REGION_NOMBRE      = "Peaches";
     const REGION_COORDS      = "128/128/25";
     const YOUTUBE_TRAILER_ID = "tXK2rVfNV9A";
     const XP_META_REINO      = 500;
 
-    // Aplicar configuración de SLURL y YouTube automáticamente
+    // Diccionario de idiomas (ES / EN / PT)
+    const I18N = {
+      es: {
+        nav_start: "Cómo Empezar", nav_media: "Tráiler & Región", nav_search: "Consultar Jugador",
+        nav_rank: "Ranking & Reinos", nav_races: "Linajes", nav_cards: "Cartas Mágicas", nav_faq: "FAQ",
+        btn_enter_sim: "Entrar al Sim ↗", status_connecting: "Conectando con la base de datos de Second Life...",
+        status_online: "Servidor en línea · Sincronizado con Google Sheets",
+        hero_desc: "Sistema de Combate Medieval, Conquista de Sims, Linajes Sobrenaturales y Monarquía en Second Life. Sincronizado en tiempo real con tu HUD, tus cartas mágicas y tu estado de batalla.",
+        hero_cta_slurl: "⚡ Teletransportarse a la Región (SLURL)", hero_cta_search: "🔍 Buscar mi Guerrero",
+        stat_players: "Guerreros Activos", stat_kingdoms: "Reinos Activos", stat_sims: "Sims Conquistados", stat_ver: "Versión Oficial HUD",
+        start_title: "Cómo Empezar en 3 Pasos", start_sub: "Entra a la guerra en menos de 2 minutos desde cualquier visor de Second Life.",
+        step1_t: "Llega al Santuario", step1_d: "Usa el botón Entrar al Sim (SLURL) para teletransportarte directo a la región Peaches.",
+        step2_t: "Reclama tu HUD y Linaje", step2_d: "Equipa tu HUD oficial y elige tu estirpe: Vampiro, Lycan, Demonio o Bruja.",
+        step3_t: "Lucha, Conquista y Reina", step3_d: "Gana +30 XP por kill PvP y +10 XP por conquista para desbloquear cartas mágicas o fundar tu Reino (500 XP).",
+        media_title: "Tráiler Oficial, Galería y Portal a Second Life", media_sub: "Mira el sistema en acción y salta directamente al santuario principal para reclamar tu HUD y elegir linaje.",
+        media_tag: "Showcase Oficial", media_video_t: "Tráiler de Combate y Conquista",
+        media_video_note: "Puedes cambiar el ID de YouTube en la variable YOUTUBE_TRAILER_ID al final del archivo.",
+        portal_tag: "Acceso Directo In-World", portal_title: "Santuario Principal · Región Peaches", portal_sub: "En el altar central podrás:",
+        portal_li1: "Obtener o actualizar tu HUD de Combate a la última versión.",
+        portal_li2: "Elegir tu linaje: Vampiro, Lycan, Demonio o Bruja.",
+        portal_li3: "Fundar tu propio Reino (500 XP) o jurar lealtad a un Monarca.",
+        portal_li4: "Adquirir Cartas Mágicas y pociones de maná.",
+        btn_open_slurl: "Abrir SLURL en Visor ↗", btn_copy_slurl: "Copiar SLURL", copied: "¡Copiado!",
+        gal1_t: "⚔️ Duelos con Espada y Escudo", gal1_d: "Combate cuerpo a cuerpo con detección de impacto, bloqueo activo con escudo y golpes ineludibles.",
+        gal2_t: "🔮 Mazo de 6 Cartas Mágicas", gal2_d: "Activa habilidades tácticas desde tu HUD: Lamentos, Regen Maná, Robo de Vida, Cura Grupo, Daño X2 y Golpe Divino.",
+        gal3_t: "👑 Conquista de Sims y Monarquía", gal3_d: "Reclama regiones enteras para tu corona, nombra Mano Derecha, Mano Izquierda y hasta 4 Capitanes.",
+        search_title: "Consultar Guerrero y Estado del HUD", search_sub: "Busca por nombre de avatar o UUID para ver linaje, progreso de XP, reino, cartas mágicas y vida/maná guardados.",
+        search_ph: "Escribe tu nombre de avatar o UUID de Second Life...", search_btn: "Consultar en Sheets",
+        btn_share_profile: "🔗 Copiar link de mi perfil", link_copied: "✅ ¡Link copiado!",
+        lbl_kingdom: "Reino:", lbl_xp: "XP Total:", lbl_kd: "Kills / Muertes:", lbl_potions: "Pociones de Maná:",
+        lbl_xp_goal: "👑 Progreso a Reino", hud_state_title: "Estado Guardado del HUD", lbl_hp: "❤️ Salud (HP)", lbl_mana: "💧 Maná",
+        deck_tag: "Mazo de Combate", deck_title: "Inventario de Cartas",
+        c_lamentos_short: "Lamentos", c_regen_short: "Regen Maná", c_robo_short: "Robo Vida", c_grupo_short: "Cura Grupo", c_dano_short: "Daño X2", c_divino_short: "Golpe Divino",
+        rank_title: "Salón de la Fama y Reinos Activos", rank_sub: "Clasificación actualizada directamente desde las hojas Cuentas, Reinos y Dominio_Sims.",
+        f_all: "Todos", btn_refresh: "↻ Actualizar datos",
+        th_warrior: "Guerrero", th_race: "Linaje", th_kingdom: "Reino", th_active_k: "Reino Activo", th_court: "Corte Real", th_sim: "Sim Dominado", th_owner: "Reino Dueño",
+        races_title: "Los 4 Linajes de Umbra Throne", races_sub: "Elige tu estirpe en el altar del sistema (+30 XP por kill PvP · +10 XP por conquista · 500 XP para fundar Reino).",
+        r1_tag: "Linaje Nocturno", r1_d: "Depredador inmortal capaz de drenar la sangre de víctimas externas y sostenerse en duelos prolongados.",
+        r2_tag: "Linaje Salvaje", r2_d: "Fuerza bruta y resistencia feroz en combate cuerpo a cuerpo con espada y embestidas implacables.",
+        r3_tag: "Linaje Infernal", r3_d: "Dominio ofensivo de alto impacto y presión constante sobre las defensas y bloqueos enemigos.",
+        r4_tag: "Linaje Arcano", r4_d: "Maestría en canalización de maná, hechizos de apoyo grupal y control táctico mediante cartas mágicas.",
+        cards_title: "Las 6 Cartas Mágicas del HUD", cards_sub: "Pasa el mouse para agrandarlas o haz clic en cualquiera para verla en detalle. Adquiérelas con XP o L$ en el santuario.",
+        lim_1: "Máx. 1 en inventario", lim_5: "Máx. 5 en inventario", card_hint: "🔍 Clic para ver en grande",
+        c1_t: "💀 Lamentos", c1_d: "Maldición oscura que debilita y castiga al oponente en momentos críticos del enfrentamiento.",
+        c2_t: "💧 Regen Maná", c2_d: "Restaura tu reserva de energía arcana al instante para encadenar habilidades sin quedarte sin maná.",
+        c3_t: "🩸 Robo de Vida", c3_d: "Absorbe vitalidad del rival al impactar y recupera tu propio HP en pleno combate.",
+        c4_t: "✨ Cura de Grupo", c4_d: "Restaura salud a tus aliados cercanos de party o reino durante asedios y batallas grupales.",
+        c5_t: "⚔️ Daño X2", c5_d: "Duplica el poder ofensivo de tus ataques para romper líneas enemigas rápidamente.",
+        c6_t: "⚡ Golpe Divino", c6_d: "Impacto devastador de precisión suprema diseñado para rematar objetivos prioritarios.",
+        faq_title: "Preguntas Frecuentes (FAQ)", faq_sub: "Respuestas rápidas sobre XP, reinos, linajes y combate.",
+        q1: "¿Cómo gano XP rápidamente?", a1: "Cada victoria en combate PvP contra otro jugador registrado otorga +30 XP, y cada sim conquistado para tu reino otorga +10 XP.",
+        q2: "¿Qué necesito para fundar mi propio Reino?", a2: "Necesitas acumular 500 XP, tener el sello oficial de fundación, no pertenecer a otro reino y no tener una penalización de 24 horas activa.",
+        q3: "¿Qué pasa si abandono un Reino o me expulsan?", a3: "Se aplica una penalización temporal de 24 horas antes de poder unirte a otro reino o fundar uno nuevo.",
+        q4: "¿Puedo cambiar de linaje después de elegir?", a4: "Sí, puedes cambiar entre Vampiro, Lycan, Demonio y Bruja desde el sistema pagando 200 XP o mediante L$.",
+        modal_how: "💡 Cómo obtenerla: Disponible en el santuario principal mediante XP acumulada en combate o L$.",
+        modal_btn: "Ir al Santuario (SLURL) ↗",
+        sync_label: "Actualizado: "
+      },
+      en: {
+        nav_start: "How to Start", nav_media: "Trailer & Region", nav_search: "Find Player",
+        nav_rank: "Ranking & Kingdoms", nav_races: "Bloodlines", nav_cards: "Magic Cards", nav_faq: "FAQ",
+        btn_enter_sim: "Enter Sim ↗", status_connecting: "Connecting to Second Life database...",
+        status_online: "Server online · Synced with Google Sheets",
+        hero_desc: "Medieval Combat, Sim Conquest, Supernatural Bloodlines and Monarchy system in Second Life. Synced in real time with your HUD, magic cards and battle status.",
+        hero_cta_slurl: "⚡ Teleport to Region (SLURL)", hero_cta_search: "🔍 Find my Warrior",
+        stat_players: "Active Warriors", stat_kingdoms: "Active Kingdoms", stat_sims: "Conquered Sims", stat_ver: "Official HUD Version",
+        start_title: "How to Start in 3 Steps", start_sub: "Join the war in under 2 minutes from any Second Life viewer.",
+        step1_t: "Arrive at the Sanctuary", step1_d: "Use the Enter Sim (SLURL) button to teleport straight to Peaches region.",
+        step2_t: "Claim HUD & Bloodline", step2_d: "Wear your official HUD and pick your bloodline: Vampire, Lycan, Demon or Witch.",
+        step3_t: "Fight, Conquer & Rule", step3_d: "Earn +30 XP per PvP kill and +10 XP per conquest to unlock magic cards or found your Kingdom (500 XP).",
+        media_title: "Official Trailer, Gallery & Second Life Portal", media_sub: "Watch the system in action and jump straight to the main sanctuary to claim your HUD and bloodline.",
+        media_tag: "Official Showcase", media_video_t: "Combat & Conquest Trailer",
+        media_video_note: "You can change the YouTube ID in the YOUTUBE_TRAILER_ID variable at the bottom of the file.",
+        portal_tag: "In-World Direct Access", portal_title: "Main Sanctuary · Peaches Region", portal_sub: "At the central altar you can:",
+        portal_li1: "Get or update your Combat HUD to the latest version.",
+        portal_li2: "Choose your bloodline: Vampire, Lycan, Demon or Witch.",
+        portal_li3: "Found your own Kingdom (500 XP) or swear loyalty to a Monarch.",
+        portal_li4: "Acquire Magic Cards and mana potions.",
+        btn_open_slurl: "Open SLURL in Viewer ↗", btn_copy_slurl: "Copy SLURL", copied: "Copied!",
+        gal1_t: "⚔️ Sword & Shield Duels", gal1_d: "Melee combat with hit detection, active shield blocking and unblockable strikes.",
+        gal2_t: "🔮 Deck of 6 Magic Cards", gal2_d: "Trigger tactical skills from your HUD: Laments, Mana Regen, Life Steal, Group Heal, Damage X2 and Divine Strike.",
+        gal3_t: "👑 Sim Conquest & Monarchy", gal3_d: "Claim entire regions for your crown, appoint Right Hand, Left Hand and up to 4 Captains.",
+        search_title: "Find Warrior & HUD Status", search_sub: "Search by avatar name or UUID to see bloodline, XP progress, kingdom, magic cards and saved HP/mana.",
+        search_ph: "Enter your Second Life avatar name or UUID...", search_btn: "Search in Sheets",
+        btn_share_profile: "🔗 Copy profile link", link_copied: "✅ Link copied!",
+        lbl_kingdom: "Kingdom:", lbl_xp: "Total XP:", lbl_kd: "Kills / Deaths:", lbl_potions: "Mana Potions:",
+        lbl_xp_goal: "👑 Progress to Kingdom", hud_state_title: "Saved HUD Status", lbl_hp: "❤️ Health (HP)", lbl_mana: "💧 Mana",
+        deck_tag: "Combat Deck", deck_title: "Card Inventory",
+        c_lamentos_short: "Laments", c_regen_short: "Mana Regen", c_robo_short: "Life Steal", c_grupo_short: "Group Heal", c_dano_short: "Damage X2", c_divino_short: "Divine Strike",
+        rank_title: "Hall of Fame & Active Kingdoms", rank_sub: "Live rankings updated directly from Cuentas, Reinos and Dominio_Sims sheets.",
+        f_all: "All", btn_refresh: "↻ Refresh data",
+        th_warrior: "Warrior", th_race: "Bloodline", th_kingdom: "Kingdom", th_active_k: "Active Kingdom", th_court: "Royal Court", th_sim: "Conquered Sim", th_owner: "Owner Kingdom",
+        races_title: "The 4 Bloodlines of Umbra Throne", races_sub: "Choose your lineage at the altar (+30 XP per PvP kill · +10 XP per conquest · 500 XP to found a Kingdom).",
+        r1_tag: "Nocturnal Bloodline", r1_d: "Immortal predator able to drain blood from external victims and endure long duels.",
+        r2_tag: "Savage Bloodline", r2_d: "Brute strength and fierce endurance in close-quarters combat with sword and relentless charges.",
+        r3_tag: "Infernal Bloodline", r3_d: "High-impact offensive dominance and constant pressure on enemy guards and shields.",
+        r4_tag: "Arcane Bloodline", r4_d: "Mastery of mana channeling, group support spells and tactical control via magic cards.",
+        cards_title: "The 6 Magic Cards of the HUD", cards_sub: "Hover to zoom or click any card to view details. Acquire them with XP or L$ at the sanctuary.",
+        lim_1: "Max. 1 in inventory", lim_5: "Max. 5 in inventory", card_hint: "🔍 Click to zoom in",
+        c1_t: "💀 Laments", c1_d: "Dark curse that weakens and punishes the opponent at critical moments in battle.",
+        c2_t: "💧 Mana Regen", c2_d: "Instantly restores your arcane energy reserve so you can chain abilities.",
+        c3_t: "🩸 Life Steal", c3_d: "Absorbs vitality from your rival on hit and restores your own HP mid-battle.",
+        c4_t: "✨ Group Heal", c4_d: "Restores health to nearby party or kingdom allies during sieges and group fights.",
+        c5_t: "⚔️ Damage X2", c5_d: "Doubles your offensive attack power to break through enemy lines quickly.",
+        c6_t: "⚡ Divine Strike", c6_d: "Devastating high-precision impact designed to finish priority targets.",
+        faq_title: "Frequently Asked Questions (FAQ)", faq_sub: "Quick answers about XP, kingdoms, bloodlines and combat.",
+        q1: "How do I earn XP fast?", a1: "Every PvP kill against a registered player grants +30 XP, and each conquered sim grants +10 XP.",
+        q2: "What do I need to found my own Kingdom?", a2: "You need 500 XP, the official foundation seal, no current kingdom membership and no active 24h cooldown.",
+        q3: "What happens if I leave a Kingdom or get kicked?", a3: "A temporary 24-hour cooldown applies before you can join another kingdom or found a new one.",
+        q4: "Can I change my bloodline later?", a4: "Yes, you can switch between Vampire, Lycan, Demon and Witch in-world for 200 XP or L$.",
+        modal_how: "💡 How to get it: Available at the main sanctuary using combat XP or L$.",
+        modal_btn: "Go to Sanctuary (SLURL) ↗",
+        sync_label: "Updated: "
+      },
+      pt: {
+        nav_start: "Como Começar", nav_media: "Trailer & Região", nav_search: "Buscar Jogador",
+        nav_rank: "Ranking & Reinos", nav_races: "Linhagens", nav_cards: "Cartas Mágicas", nav_faq: "FAQ",
+        btn_enter_sim: "Entrar no Sim ↗", status_connecting: "Conectando ao banco de dados do Second Life...",
+        status_online: "Servidor online · Sincronizado com Google Sheets",
+        hero_desc: "Sistema de Combate Medieval, Conquista de Sims, Linhagens Sobrenaturais e Monarquia no Second Life. Sincronizado em tempo real com seu HUD, cartas mágicas e status de batalha.",
+        hero_cta_slurl: "⚡ Teleportar para a Região (SLURL)", hero_cta_search: "🔍 Buscar meu Guerreiro",
+        stat_players: "Guerreiros Ativos", stat_kingdoms: "Reinos Ativos", stat_sims: "Sims Conquistados", stat_ver: "Versão Oficial HUD",
+        start_title: "Como Começar em 3 Passos", start_sub: "Entre na guerra em menos de 2 minutos em qualquer visualizador do Second Life.",
+        step1_t: "Chegue ao Santuário", step1_d: "Use o botão Entrar no Sim (SLURL) para teleportar direto para a região Peaches.",
+        step2_t: "Pegue seu HUD e Linhagem", step2_d: "Equipe seu HUD oficial e escolha sua linhagem: Vampiro, Lycan, Demônio ou Bruxa.",
+        step3_t: "Lute, Conquiste e Reine", step3_d: "Ganhe +30 XP por kill PvP e +10 XP por conquista para liberar cartas mágicas ou fundar seu Reino (500 XP).",
+        media_title: "Trailer Oficial, Galeria e Portal Second Life", media_sub: "Veja o sistema em ação e vá direto ao santuário principal para pegar seu HUD e linhagem.",
+        media_tag: "Showcase Oficial", media_video_t: "Trailer de Combate e Conquista",
+        media_video_note: "Você pode alterar o ID do YouTube na variável YOUTUBE_TRAILER_ID no final do arquivo.",
+        portal_tag: "Acesso Direto In-World", portal_title: "Santuário Principal · Região Peaches", portal_sub: "No altar central você poderá:",
+        portal_li1: "Obter ou atualizar seu HUD de Combate para a versão mais recente.",
+        portal_li2: "Escolher sua linhagem: Vampiro, Lycan, Demônio ou Bruxa.",
+        portal_li3: "Fundar seu próprio Reino (500 XP) ou jurar lealdade a um Monarca.",
+        portal_li4: "Adquirir Cartas Mágicas e poções de mana.",
+        btn_open_slurl: "Abrir SLURL no Viewer ↗", btn_copy_slurl: "Copiar SLURL", copied: "Copiado!",
+        gal1_t: "⚔️ Duelos com Espada e Escudo", gal1_d: "Combate corpo a corpo com detecção de impacto, bloqueio ativo com escudo e golpes inevitáveis.",
+        gal2_t: "🔮 Baralho de 6 Cartas Mágicas", gal2_d: "Ative habilidades táticas no HUD: Lamentos, Regen Mana, Roubo de Vida, Cura Grupo, Dano X2 e Golpe Divino.",
+        gal3_t: "👑 Conquista de Sims e Monarquia", gal3_d: "Reivindique regiões inteiras para sua coroa, nomeie Mão Direita, Mão Esquerda e até 4 Capitães.",
+        search_title: "Consultar Guerreiro e Status do HUD", search_sub: "Busque por nome do avatar ou UUID para ver linhagem, progresso de XP, reino, cartas mágicas e HP/mana salvos.",
+        search_ph: "Digite seu nome de avatar ou UUID do Second Life...", search_btn: "Consultar no Sheets",
+        btn_share_profile: "🔗 Copiar link do perfil", link_copied: "✅ Link copiado!",
+        lbl_kingdom: "Reino:", lbl_xp: "XP Total:", lbl_kd: "Kills / Mortes:", lbl_potions: "Poções de Mana:",
+        lbl_xp_goal: "👑 Progresso para Reino", hud_state_title: "Status Salvo do HUD", lbl_hp: "❤️ Vida (HP)", lbl_mana: "💧 Mana",
+        deck_tag: "Baralho de Combate", deck_title: "Inventário de Cartas",
+        c_lamentos_short: "Lamentos", c_regen_short: "Regen Mana", c_robo_short: "Roubo Vida", c_grupo_short: "Cura Grupo", c_dano_short: "Dano X2", c_divino_short: "Golpe Divino",
+        rank_title: "Salão da Fama e Reinos Ativos", rank_sub: "Classificação atualizada diretamente das abas Cuentas, Reinos e Dominio_Sims.",
+        f_all: "Todos", btn_refresh: "↻ Atualizar dados",
+        th_warrior: "Guerreiro", th_race: "Linhagem", th_kingdom: "Reino", th_active_k: "Reino Ativo", th_court: "Corte Real", th_sim: "Sim Dominado", th_owner: "Reino Dono",
+        races_title: "As 4 Linhagens de Umbra Throne", races_sub: "Escolha sua linhagem no altar (+30 XP por kill PvP · +10 XP por conquista · 500 XP para fundar Reino).",
+        r1_tag: "Linhagem Noturna", r1_d: "Predador imortal capaz de drenar sangue de vítimas externas e resistir em duelos longos.",
+        r2_tag: "Linhagem Selvagem", r2_d: "Força bruta e resistência feroz no combate corpo a corpo com espada.",
+        r3_tag: "Linhagem Infernal", r3_d: "Domínio ofensivo de alto impacto e pressão constante sobre defesas inimigas.",
+        r4_tag: "Linhagem Arcana", r4_d: "Mestria em canalização de mana, feitiços de suporte em grupo e controle tático.",
+        cards_title: "As 6 Cartas Mágicas do HUD", cards_sub: "Passe o mouse para ampliar ou clique em qualquer carta para ver detalhes. Adquira com XP ou L$ no santuário.",
+        lim_1: "Máx. 1 no inventário", lim_5: "Máx. 5 no inventário", card_hint: "🔍 Clique para ampliar",
+        c1_t: "💀 Lamentos", c1_d: "Maldição sombria que enfraquece e castiga o oponente em momentos críticos.",
+        c2_t: "💧 Regen Mana", c2_d: "Restaura sua reserva de energia arcana na hora para encadear habilidades.",
+        c3_t: "🩸 Roubo de Vida", c3_d: "Absorve vitalidade do rival ao acertar e recupera seu próprio HP.",
+        c4_t: "✨ Cura de Grupo", c4_d: "Restaura saúde aos aliados próximos da party ou reino em cercos.",
+        c5_t: "⚔️ Dano X2", c5_d: "Duplica o poder ofensivo dos seus ataques para romper linhas inimigas.",
+        c6_t: "⚡ Golpe Divino", c6_d: "Impacto devastador de alta precisão para finalizar alvos prioritários.",
+        faq_title: "Perguntas Frequentes (FAQ)", faq_sub: "Respostas rápidas sobre XP, reinos, linhagens e combate.",
+        q1: "Como ganho XP rápido?", a1: "Cada kill PvP contra um jogador registrado dá +30 XP, e cada sim conquistado dá +10 XP.",
+        q2: "O que preciso para fundar meu próprio Reino?", a2: "Você precisa de 500 XP, o selo oficial, não estar em outro reino e não ter penalidade de 24h ativa.",
+        q3: "O que acontece se eu sair ou for expulso de um Reino?", a3: "É aplicada uma penalidade temporária de 24 horas antes de entrar em outro reino ou fundar um novo.",
+        q4: "Posso trocar de linhagem depois?", a4: "Sim, você pode trocar entre Vampiro, Lycan, Demônio e Bruxa no sistema por 200 XP ou L$.",
+        modal_how: "💡 Como obter: Disponível no santuário principal usando XP de combate ou L$.",
+        modal_btn: "Ir ao Santuário (SLURL) ↗",
+        sync_label: "Atualizado: "
+      }
+    };
+
+    let currentLang = localStorage.getItem("umbra_lang") || "es";
+    let allTopJugadores = [];
+    let currentRazaFilter = "ALL";
+    let lastPlayerSearched = "";
+
+    function aplicarIdioma(lang) {
+      currentLang = I18N[lang] ? lang : "es";
+      localStorage.setItem("umbra_lang", currentLang);
+      document.documentElement.lang = currentLang;
+      document.getElementById("langSelect").value = currentLang;
+      const dict = I18N[currentLang];
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.placeholder = dict[key];
+      });
+    }
+
+    document.getElementById("langSelect").addEventListener("change", function () {
+      aplicarIdioma(this.value);
+    });
+
+    // SLURL & YouTube
     const webSlurl = `https://maps.secondlife.com/secondlife/${encodeURIComponent(REGION_NOMBRE)}/${REGION_COORDS}`;
     const rawSlurl = `secondlife://${REGION_NOMBRE}/${REGION_COORDS}`;
 
@@ -1302,49 +1640,28 @@
 
     document.getElementById("btnCopiarSlurl").addEventListener("click", function () {
       navigator.clipboard.writeText(rawSlurl).then(() => {
-        this.textContent = "¡Copiado!";
-        setTimeout(() => { this.textContent = "Copiar SLURL"; }, 2000);
+        this.textContent = I18N[currentLang].copied;
+        setTimeout(() => { this.textContent = I18N[currentLang].btn_copy_slurl; }, 2000);
       });
     });
 
-    // Datos del modal de las 6 cartas
-    const CARTAS_INFO = {
-      lamentos: {
-        titulo: "💀 Lamentos",
-        img: "lamentos.png",
-        limite: "Máx. 1 en inventario",
-        desc: "Maldición oscura que debilita y castiga al oponente en momentos críticos del enfrentamiento."
-      },
-      regen_mana: {
-        titulo: "💧 Regen Maná",
-        img: "regen_mana.png",
-        limite: "Máx. 5 en inventario",
-        desc: "Restaura tu reserva de energía arcana al instante para encadenar habilidades sin quedarte sin maná."
-      },
-      robo_vida: {
-        titulo: "🩸 Robo de Vida",
-        img: "robo_vida.png",
-        limite: "Máx. 1 en inventario",
-        desc: "Absorbe vitalidad del rival al impactar y recupera tu propio HP en pleno combate."
-      },
-      cura_grupo: {
-        titulo: "✨ Cura de Grupo",
-        img: "cura_grupo.png",
-        limite: "Máx. 1 en inventario",
-        desc: "Restaura salud a tus aliados cercanos de party o reino durante asedios y batallas grupales."
-      },
-      dano_x2: {
-        titulo: "⚔️ Daño X2",
-        img: "dano_x2.png",
-        limite: "Máx. 1 en inventario",
-        desc: "Duplica el poder ofensivo de tus ataques para romper líneas enemigas rápidamente."
-      },
-      golpe_divino: {
-        titulo: "⚡ Golpe Divino",
-        img: "golpe_divino.png",
-        limite: "Máx. 1 en inventario",
-        desc: "Impacto devastador de precisión suprema diseñado para rematar objetivos prioritarios."
-      }
+    document.getElementById("btnCopiarPerfil").addEventListener("click", function () {
+      if (!lastPlayerSearched) return;
+      const url = `${window.location.origin}${window.location.pathname}?jugador=${encodeURIComponent(lastPlayerSearched)}`;
+      navigator.clipboard.writeText(url).then(() => {
+        this.textContent = I18N[currentLang].link_copied;
+        setTimeout(() => { this.textContent = I18N[currentLang].btn_share_profile; }, 2200);
+      });
+    });
+
+    // Modal de cartas
+    const CARTAS_KEYS = {
+      lamentos:     { img: "lamentos.png",     t: "c1_t", d: "c1_d", l: "lim_1" },
+      regen_mana:   { img: "regen_mana.png",   t: "c2_t", d: "c2_d", l: "lim_5" },
+      robo_vida:    { img: "robo_vida.png",    t: "c3_t", d: "c3_d", l: "lim_1" },
+      cura_grupo:   { img: "cura_grupo.png",   t: "c4_t", d: "c4_d", l: "lim_1" },
+      dano_x2:      { img: "dano_x2.png",      t: "c5_t", d: "c5_d", l: "lim_1" },
+      golpe_divino: { img: "golpe_divino.png", t: "c6_t", d: "c6_d", l: "lim_1" }
     };
 
     const modalCarta = document.getElementById("modalCarta");
@@ -1353,23 +1670,55 @@
     document.querySelectorAll(".magic-card").forEach(card => {
       card.addEventListener("click", () => {
         const key = card.getAttribute("data-carta");
-        const info = CARTAS_INFO[key];
-        if (!info) return;
-        document.getElementById("modalImg").src = info.img;
-        document.getElementById("modalTitulo").textContent = info.titulo;
-        document.getElementById("modalLimite").textContent = info.limite;
-        document.getElementById("modalDesc").textContent = info.desc;
+        const cfg = CARTAS_KEYS[key];
+        if (!cfg) return;
+        const dict = I18N[currentLang];
+        document.getElementById("modalImg").src = cfg.img;
+        document.getElementById("modalTitulo").textContent = dict[cfg.t];
+        document.getElementById("modalLimite").textContent = dict[cfg.l];
+        document.getElementById("modalDesc").textContent = dict[cfg.d];
         modalCarta.classList.add("open");
       });
     });
 
     btnCerrarModal.addEventListener("click", () => modalCarta.classList.remove("open"));
-    modalCarta.addEventListener("click", (e) => {
-      if (e.target === modalCarta) modalCarta.classList.remove("open");
+    modalCarta.addEventListener("click", (e) => { if (e.target === modalCarta) modalCarta.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") modalCarta.classList.remove("open"); });
+
+    // Filtros de ranking
+    function renderRanking() {
+      const tbodyRank = document.getElementById("tablaRanking");
+      const lista = currentRazaFilter === "ALL"
+        ? allTopJugadores
+        : allTopJugadores.filter(j => String(j.raza || "").toLowerCase() === currentRazaFilter.toLowerCase());
+
+      if (!lista || lista.length === 0) {
+        tbodyRank.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);">-</td></tr>';
+        return;
+      }
+
+      tbodyRank.innerHTML = lista.map((j, idx) => `
+        <tr>
+          <td style="color:var(--gold); font-weight:700;">#${idx + 1}</td>
+          <td><strong>${escapeHtml(j.nombre)}</strong></td>
+          <td>${escapeHtml(j.raza)}</td>
+          <td>${escapeHtml(j.reino)}</td>
+          <td>${j.kills}</td>
+          <td style="color:var(--gold); font-weight:600;">${j.xp}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll("#filtrosRaza button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filtrosRaza button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRazaFilter = btn.getAttribute("data-raza");
+        renderRanking();
+      });
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") modalCarta.classList.remove("open");
-    });
+
+    document.getElementById("btnRefrescar").addEventListener("click", cargarDashboard);
 
     function llamarAppsScriptJSONP(params) {
       return new Promise((resolve, reject) => {
@@ -1378,7 +1727,7 @@
         const script = document.createElement("script");
         const timeout = setTimeout(() => {
           limpiar();
-          reject(new Error("Tiempo de espera agotado al conectar con Google Sheets."));
+          reject(new Error("Timeout"));
         }, 12000);
 
         function limpiar() {
@@ -1394,7 +1743,7 @@
 
         script.onerror = function () {
           limpiar();
-          reject(new Error("No se pudo conectar con Google Apps Script."));
+          reject(new Error("Network error"));
         };
 
         script.src = APPS_SCRIPT_URL + "?" + query;
@@ -1405,33 +1754,23 @@
     async function cargarDashboard() {
       try {
         const res = await llamarAppsScriptJSONP({ accion: "WEB_DASHBOARD" });
-        if (res.status !== "OK") throw new Error(res.message || "Error en respuesta");
+        if (res.status !== "OK") throw new Error(res.message || "Error");
 
-        document.getElementById("statusTexto").textContent = "Servidor en línea · Sincronizado con Google Sheets";
+        document.getElementById("statusTexto").textContent = I18N[currentLang].status_online;
         document.getElementById("statJugadores").textContent = res.total_jugadores ?? 0;
         document.getElementById("statReinos").textContent = (res.reinos || []).length;
         document.getElementById("statSims").textContent = (res.sims_dominados || []).length;
         document.getElementById("statVersion").textContent = "v" + (res.version_hud || "1.0");
 
-        const tbodyRank = document.getElementById("tablaRanking");
-        if (!res.top_jugadores || res.top_jugadores.length === 0) {
-          tbodyRank.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);">Aún no hay guerreros registrados.</td></tr>';
-        } else {
-          tbodyRank.innerHTML = res.top_jugadores.map((j, idx) => `
-            <tr>
-              <td style="color:var(--gold); font-weight:700;">#${idx + 1}</td>
-              <td><strong>${escapeHtml(j.nombre)}</strong></td>
-              <td>${escapeHtml(j.raza)}</td>
-              <td>${escapeHtml(j.reino)}</td>
-              <td>${j.kills}</td>
-              <td style="color:var(--gold); font-weight:600;">${j.xp}</td>
-            </tr>
-          `).join("");
-        }
+        const hora = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("ultimaSyncTxt").textContent = I18N[currentLang].sync_label + hora;
+
+        allTopJugadores = res.top_jugadores || [];
+        renderRanking();
 
         const tbodyReinos = document.getElementById("tablaReinos");
         if (!res.reinos || res.reinos.length === 0) {
-          tbodyReinos.innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">Ningún reino fundado aún.</td></tr>';
+          tbodyReinos.innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">-</td></tr>';
         } else {
           tbodyReinos.innerHTML = res.reinos.map(r => `
             <tr>
@@ -1446,7 +1785,7 @@
 
         const tbodySims = document.getElementById("tablaSims");
         if (!res.sims_dominados || res.sims_dominados.length === 0) {
-          tbodySims.innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">Territorios neutrales.</td></tr>';
+          tbodySims.innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">-</td></tr>';
         } else {
           tbodySims.innerHTML = res.sims_dominados.map(s => `
             <tr>
@@ -1456,31 +1795,27 @@
           `).join("");
         }
       } catch (err) {
-        document.getElementById("statusTexto").textContent = "Portal activo (actualiza Código.gs con WEB_DASHBOARD para ver métricas en vivo)";
-        document.getElementById("tablaRanking").innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);">Conecta la acción WEB_DASHBOARD en Apps Script para mostrar el ranking en vivo.</td></tr>';
-        document.getElementById("tablaReinos").innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">Sin datos aún.</td></tr>';
-        document.getElementById("tablaSims").innerHTML = '<tr><td colspan="2" style="color:var(--text-muted);">Sin datos aún.</td></tr>';
+        document.getElementById("statusTexto").textContent = "Portal activo";
       }
     }
 
-    document.getElementById("formBuscar").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const q = document.getElementById("inputBusqueda").value.trim();
+    async function buscarJugador(q) {
       const msg = document.getElementById("mensajeBusqueda");
       const box = document.getElementById("resultadoJugador");
       if (!q) return;
 
-      msg.textContent = "Consultando registros en Google Sheets...";
+      msg.textContent = "...";
       box.style.display = "none";
 
       try {
         const res = await llamarAppsScriptJSONP({ accion: "BUSCAR_JUGADOR_WEB", q: q });
         if (res.encontrado !== "SI" || !res.jugador) {
-          msg.textContent = "No se encontró ningún guerrero con ese nombre o UUID.";
+          msg.textContent = currentLang === "en" ? "Warrior not found." : (currentLang === "pt" ? "Guerreiro não encontrado." : "No se encontró ningún guerrero con ese nombre o UUID.");
           return;
         }
 
         const j = res.jugador;
+        lastPlayerSearched = j.nombre || q;
         const xpVal = Math.max(0, Number(j.xp ?? 0));
         const xpPct = Math.min(100, Math.round((xpVal / XP_META_REINO) * 100));
 
@@ -1494,7 +1829,7 @@
         document.getElementById("resKd").textContent = `${j.kills} / ${j.muertes}`;
         document.getElementById("resPociones").textContent = j.pociones;
         document.getElementById("resXpMetaTxt").textContent =
-          xpVal >= XP_META_REINO ? `${xpVal} / ${XP_META_REINO} XP (¡Listo!)` : `${xpVal} / ${XP_META_REINO} XP`;
+          xpVal >= XP_META_REINO ? `${xpVal} / ${XP_META_REINO} XP (✓)` : `${xpVal} / ${XP_META_REINO} XP`;
         document.getElementById("resXpBar").style.width = xpPct + "%";
 
         const hp = Math.max(0, Math.min(100, Number(j.hp ?? 100)));
@@ -1503,8 +1838,7 @@
         document.getElementById("resManaTxt").textContent = `${mana} / 100`;
         document.getElementById("resHpBar").style.width = hp + "%";
         document.getElementById("resManaBar").style.width = mana + "%";
-        document.getElementById("resEstadoMuerte").textContent =
-          j.muerto === "1" ? "Estado: Derrotado en combate" : "Estado: Activo en combate";
+        document.getElementById("resEstadoMuerte").textContent = j.muerto === "1" ? "💀" : "⚔️ Active";
 
         document.getElementById("cLamentos").textContent = j.cartas?.lamentos ?? 0;
         document.getElementById("cRegen").textContent = j.cartas?.regen_mana ?? 0;
@@ -1515,8 +1849,13 @@
 
         box.style.display = "block";
       } catch (err) {
-        msg.textContent = "Error al consultar: verifica que WEB_DASHBOARD y BUSCAR_JUGADOR_WEB estén desplegados en Apps Script.";
+        msg.textContent = "Error.";
       }
+    }
+
+    document.getElementById("formBuscar").addEventListener("submit", function (e) {
+      e.preventDefault();
+      buscarJugador(document.getElementById("inputBusqueda").value.trim());
     });
 
     function escapeHtml(str) {
@@ -1527,7 +1866,16 @@
         .replace(/"/g, "&quot;");
     }
 
+    aplicarIdioma(currentLang);
     cargarDashboard();
+
+    // Auto-búsqueda si abren un link compartido (?jugador=Nombre)
+    const paramsUrl = new URLSearchParams(window.location.search);
+    const jugadorUrl = paramsUrl.get("jugador");
+    if (jugadorUrl) {
+      document.getElementById("inputBusqueda").value = jugadorUrl;
+      buscarJugador(jugadorUrl);
+    }
   </script>
 </body>
 </html>
